@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevoFunds - Documents</title>
+    <meta name="description" content="RevoFunds Documents: upload and manage your case documents securely.">
+    <link rel="canonical" href="https://revofunds.com/documents.html">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0e2e71;
+            --accent: #ff3e00;
+            --accent-light: #ff6b35;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9fafb;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            display: none;
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .user-dropdown a:hover {
+            background: var(--light);
+        }
+        
+        .user-avatar:hover .user-dropdown {
+            display: block;
+        }
+        
+        /* Main Content */
+        .documents-page {
+            padding: 120px 0 50px;
+        }
+        
+        .documents-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .documents-header h1 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .welcome-message {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: var(--accent-light);
+        }
+        
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        /* Case Selector */
+        .case-selector {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .case-selector label {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .case-selector select {
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            min-width: 250px;
+            cursor: pointer;
+        }
+        
+        /* Status Filter */
+        .status-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .status-filter-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--light-gray);
+            background: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .status-filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .status-filter-btn:hover:not(.active) {
+            background: var(--light);
+        }
+        
+        /* Documents Grid */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .document-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .document-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .document-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .document-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-approved {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-processing {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--info);
+        }
+        
+        .status-under-review {
+            background-color: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+        }
+        
+        .status-rejected {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .document-title {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .document-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .document-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border-top: 1px solid var(--light-gray);
+            padding-top: 15px;
+        }
+        
+        .document-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+        
+        .document-action {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .document-action:hover {
+            text-decoration: underline;
+            color: var(--primary-dark);
+        }
+        
+        .document-action.disabled {
+            color: var(--gray);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        .document-action.disabled:hover {
+            text-decoration: none;
+            color: var(--gray);
+        }
+        
+        /* Upload Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--dark);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .file-upload.dragover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-progress {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-align: center;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .toast.info {
+            border-left: 4px solid var(--info);
+        }
+        
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+        
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+        
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+        
+        .toast.info .toast-icon {
+            color: var(--info);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(37, 99, 235, 0.2);
+            border-radius: 50%;
+            border-top: 3px solid var(--primary);
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .documents-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .documents-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .documents-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .case-selector {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .case-selector select {
+                width: 100%;
+            }
+            
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .document-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .document-action {
+                justify-content: center;
+            }
+            
+            .status-filters {
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>RevoFunds</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="cases.html">Case Center</a></li>
+                    <li><a href="documents.html" class="active">Documents</a></li>
+                    <li><a href="messages.html">Messages</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                </ul>
+                <div class="user-menu">
+                    <div class="user-avatar">JS
+                        <div class="user-dropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Documents Content -->
+    <div class="documents-page">
+        <div class="container">
+            <div class="documents-header">
+                <div>
+                    <h1>Document Center</h1>
+                    <p class="welcome-message">Manage all your case documents in one place.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-light" id="filter-btn"><i class="fas fa-filter"></i> Filter</button>
+                    <button class="btn" id="upload-btn"><i class="fas fa-upload"></i> Upload Document</button>
+                </div>
+            </div>
+            
+            <!-- Case Selector -->
+            <div class="case-selector">
+                <label for="case-filter">Select Case:</label>
+                <select id="case-filter">
+                    <option value="all">All Cases</option>
+                    <option value="RV-2023-0872">RV-2023-0872 (Cryptocurrency Recovery)</option>
+                    <option value="RV-2023-0925">RV-2023-0925 (Investment Fraud)</option>
+                    <option value="RV-2023-0741">RV-2023-0741 (Romance Scam)</option>
+                    <option value="RV-2023-0888">RV-2023-0888 (Phishing Scheme)</option>
+                </select>
+            </div>
+            
+            <!-- Status Filters -->
+            <div class="status-filters">
+                <button class="status-filter-btn active" data-status="all">All Documents</button>
+                <button class="status-filter-btn" data-status="processing">Processing</button>
+                <button class="status-filter-btn" data-status="under-review">Under Review</button>
+                <button class="status-filter-btn" data-status="approved">Approved</button>
+                <button class="status-filter-btn" data-status="rejected">Rejected</button>
+            </div>
+            
+            <!-- Documents Grid -->
+            <div class="documents-grid" id="documents-container">
+                <!-- Documents will be loaded here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Document Modal -->
+    <div class="modal" id="upload-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Upload New Document</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="document-case">Select Case</label>
+                    <select id="document-case" required>
+                        <option value="">Select a case</option>
+                        <option value="RV-2023-0872">RV-2023-0872 (Cryptocurrency Recovery)</option>
+                        <option value="RV-2023-0925">RV-2023-0925 (Investment Fraud)</option>
+                        <option value="RV-2023-0741">RV-2023-0741 (Romance Scam)</option>
+                        <option value="RV-2023-0888">RV-2023-0888 (Phishing Scheme)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="document-type">Document Type</label>
+                    <select id="document-type" required>
+                        <option value="">Select document type</option>
+                        <option value="proof_id">Proof of Identity</option>
+                        <option value="transaction">Transaction Records</option>
+                        <option value="bank">Bank Statements</option>
+                        <option value="communication">Communication Records</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="document-notes">Notes (Optional)</label>
+                    <textarea id="document-notes" placeholder="Add any notes about this document..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Upload File</label>
+                    <div class="file-upload" id="file-upload-area">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to browse or drag and drop your file here</p>
+                        <p class="file-name" id="file-name">No file selected</p>
+                        <input type="file" id="file-input" class="file-input" required>
+                        
+                        <div class="upload-progress" id="upload-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="progress-text" id="progress-text">0% uploaded</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;" id="submit-upload-btn">
+                    <span class="spinner" id="upload-spinner"></span>
+                    <span id="upload-text">Upload Document</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Document Detail Modal -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Document Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="detail-content">
+                    <!-- Document details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-light" id="close-detail-btn">Close</button>
+                <button class="btn" id="download-from-detail">Download</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <div class="toast-message"></div>
+    </div>
+
+    <script>
+        // Live documents state
+        let documentsData = [];
+
+        // Check if we have a case ID from the case center page
+        const urlParams = new URLSearchParams(window.location.search);
+        const caseIdFromUrl = urlParams.get('caseId') || localStorage.getItem('selectedCaseId');
+        let currentStatusFilter = 'all';
+        let currentDocumentId = null;
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Initialize the page
+            const ok = await initPage();
+            if (!ok) return;
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Load documents from API
+            await loadDocuments();
+        });
+
+        async function initPage() {
+            // Load profile from API and guard auth
+            try {
+                Promise.resolve();
+                const prof = await window.RevoAPI.user.profile.get();
+                const name = (prof?.name||'').trim();
+                const email = (prof?.email||'').trim();
+                const welcome = document.querySelector('.welcome-message');
+                if (welcome) welcome.textContent = name ? `Welcome back, ${name}. Manage all your case documents in one place.` : 'Manage all your case documents in one place.';
+                const avatar = document.querySelector('.user-avatar');
+                if (avatar) {
+                    const initials = name ? name.split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase() : (email?email[0].toUpperCase():'U');
+                    avatar.textContent = initials;
+                }
+            } catch(e) {
+                window.location.href = 'account-access.html#signin';
+                return false;
+            }
+            // Pre-select case if coming from case center
+            if (caseIdFromUrl) {
+                document.getElementById('case-filter').value = caseIdFromUrl;
+                localStorage.removeItem('selectedCaseId'); // Clean up after use
+            }
+            return true;
+        }
+
+        async function loadDocuments() {
+            try {
+                const res = await window.RevoAPI.user.documents.list();
+                const items = Array.isArray(res?.items) ? res.items : [];
+                // Normalize to UI fields
+                documentsData = items.map(d => ({
+                    id: d.id || String(d.id),
+                    caseId: d.case_id || '-',
+                    caseName: d.case_id ? `Case #${d.case_id}` : '-',
+                    title: d.title || (d.original_name || 'Document'),
+                    type: d.type || 'other',
+                    description: d.description || '',
+                    status: (d.status||'processing'),
+                    uploaded: d.created_at ? new Date((d.created_at*1000)||d.created_at).toISOString().slice(0,10) : '',
+                    reviewed: d.updated_at ? new Date((d.updated_at*1000)||d.updated_at).toISOString().slice(0,10) : '',
+                    size: d.size_bytes ? `${(Number(d.size_bytes)/(1024*1024)).toFixed(1)} MB` : '',
+                    format: (d.mime_type||'').toLowerCase().includes('pdf') ? 'PDF' : 'FILE',
+                    downloadUrl: '#'
+                }));
+                applyFilters();
+            } catch(e) {
+                showToast(e?.message||'Failed to load documents', 'error');
+                renderDocuments([]);
+            }
+        }
+
+        function setupEventListeners() {
+            // Modal functionality
+            const uploadModal = document.getElementById('upload-modal');
+            const detailModal = document.getElementById('detail-modal');
+            const uploadBtn = document.getElementById('upload-btn');
+            const closeModalButtons = document.querySelectorAll('.close-modal');
+            const closeDetailBtn = document.getElementById('close-detail-btn');
+            const downloadDetailBtn = document.getElementById('download-from-detail');
+            
+            // Upload document button
+            uploadBtn.addEventListener('click', function() {
+                uploadModal.style.display = 'flex';
+            });
+            
+            // Close modals
+            closeModalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                    resetUploadForm();
+                });
+            });
+            
+            closeDetailBtn.addEventListener('click', function() {
+                detailModal.style.display = 'none';
+            });
+            
+            // Download from detail modal
+            downloadDetailBtn.addEventListener('click', function() {
+                if (currentDocumentId) {
+                    downloadDocument(currentDocumentId);
+                    detailModal.style.display = 'none';
+                }
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target.matches('.modal')) {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                    resetUploadForm();
+                }
+            });
+            
+            // File upload area
+            const fileUploadArea = document.getElementById('file-upload-area');
+            const fileInput = document.getElementById('file-input');
+            const fileName = document.getElementById('file-name');
+            
+            fileUploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                if (fileInput.files.length > 0) {
+                    fileName.textContent = fileInput.files[0].name;
+                    validateFile(fileInput.files[0]);
+                } else {
+                    fileName.textContent = 'No file selected';
+                }
+            });
+            
+            // Drag and drop for file upload
+            fileUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                fileUploadArea.classList.add('dragover');
+            });
+            
+            fileUploadArea.addEventListener('dragleave', function() {
+                fileUploadArea.classList.remove('dragover');
+            });
+            
+            fileUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                fileUploadArea.classList.remove('dragover');
+                
+                if (e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    fileName.textContent = e.dataTransfer.files[0].name;
+                    validateFile(e.dataTransfer.files[0]);
+                }
+            });
+            
+            // Upload form submission
+            const uploadForm = document.getElementById('upload-form');
+            if (uploadForm) {
+                uploadForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    uploadDocument();
+                });
+            }
+            
+            // Case filter
+            document.getElementById('case-filter').addEventListener('change', function() {
+                applyFilters();
+            });
+            
+            // Status filter buttons
+            document.querySelectorAll('.status-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.status-filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentStatusFilter = this.getAttribute('data-status');
+                    applyFilters();
+                });
+            });
+            
+            // Filter button
+            document.getElementById('filter-btn').addEventListener('click', function() {
+                // In a real app, this would toggle advanced filters
+                showToast('Filter options expanded', 'info');
+            });
+            
+            // Navigation links: allow default navigation via href
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(_) {
+                    // Allow default navigation; no interception
+                });
+            });
+            
+            // User dropdown links: allow default navigation (except logout handled separately)
+            document.querySelectorAll('.user-dropdown a').forEach(link => {
+                link.addEventListener('click', function(_) {
+                    // Allow default navigation for non-logout links
+                });
+            });
+            
+            // Logout functionality
+            const logoutEl = document.getElementById('logout-btn');
+            if (logoutEl) {
+                logoutEl.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+            }
+        }
+
+        function renderDocuments(documents) {
+            const documentsContainer = document.getElementById('documents-container');
+            documentsContainer.innerHTML = '';
+            
+            if (documents.length === 0) {
+                documentsContainer.innerHTML = `
+                    <div class="no-documents" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-file-alt" style="font-size: 3rem; color: var(--light-gray); margin-bottom: 15px;"></i>
+                        <h3 style="color: var(--gray); margin-bottom: 10px;">No documents found</h3>
+                        <p>Try adjusting your filters or upload a new document.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            documents.forEach(doc => {
+                const docCard = createDocumentCard(doc);
+                documentsContainer.appendChild(docCard);
+            });
+        }
+
+        function createDocumentCard(doc) {
+            const card = document.createElement('div');
+            card.className = 'document-card';
+            
+            let statusClass = 'status-pending';
+            let statusText = 'Pending';
+            
+            if (doc.status === 'approved') {
+                statusClass = 'status-approved';
+                statusText = 'Approved';
+            } else if (doc.status === 'processing') {
+                statusClass = 'status-processing';
+                statusText = 'Processing';
+            } else if (doc.status === 'under-review') {
+                statusClass = 'status-under-review';
+                statusText = 'Under Review';
+            } else if (doc.status === 'rejected') {
+                statusClass = 'status-rejected';
+                statusText = 'Rejected';
+            }
+            
+            // Get appropriate icon based on file type
+            let docIcon = 'fa-file-alt';
+            if (doc.format === 'PDF') docIcon = 'fa-file-pdf';
+            if (doc.format === 'ZIP') docIcon = 'fa-file-archive';
+            
+            card.innerHTML = `
+                <div class="document-card-header">
+                    <div class="document-icon">
+                        <i class="fas ${docIcon}"></i>
+                    </div>
+                    <span class="document-status ${statusClass}">${statusText}</span>
+                </div>
+                
+                <h3 class="document-title">${doc.title}</h3>
+                <p class="document-desc">${doc.description}</p>
+                
+                <div class="document-meta">
+                    <span>Case: ${doc.caseId}</span>
+                    <span>Uploaded: ${formatDate(doc.uploaded)}</span>
+                </div>
+                
+                ${doc.reviewed ? `
+                <div class="document-meta">
+                    <span>Reviewed: ${formatDate(doc.reviewed)}</span>
+                </div>
+                ` : ''}
+                
+                ${doc.rejectionReason ? `
+                <div class="document-meta">
+                    <span style="color: var(--danger);"><strong>Reason: ${doc.rejectionReason}</strong></span>
+                </div>
+                ` : ''}
+                
+                <div class="document-meta">
+                    <span>${doc.size}</span>
+                    <span>${doc.format}</span>
+                </div>
+                
+                <div class="document-actions">
+                    <a href="#" class="document-action download-doc" data-doc-id="${doc.id}">
+                        <i class="fas fa-download"></i> Download
+                    </a>
+                    <a href="#" class="document-action view-doc ${doc.status === 'processing' ? 'disabled' : ''}" data-doc-id="${doc.id}">
+                        <i class="fas fa-eye"></i> View Details
+                    </a>
+                </div>
+            `;
+            
+            // Add event listeners
+            const downloadBtn = card.querySelector('.download-doc');
+            const viewBtn = card.querySelector('.view-doc');
+            
+            downloadBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                downloadDocument(doc.id);
+            });
+            
+            if (!viewBtn.classList.contains('disabled')) {
+                viewBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    viewDocument(doc.id);
+                });
+            }
+            
+            return card;
+        }
+
+        async function uploadDocument() {
+            const submitBtn = document.getElementById('submit-upload-btn');
+            const spinner = document.getElementById('upload-spinner');
+            const uploadText = document.getElementById('upload-text');
+            const form = document.getElementById('upload-form');
+            const fileInput = document.getElementById('file-input');
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            const uploadProgress = document.getElementById('upload-progress');
+            
+            // Get form values
+            const caseId = document.getElementById('document-case').value;
+            const docType = document.getElementById('document-type').value;
+            const notes = document.getElementById('document-notes').value;
+            
+            // Validate form
+            if (!caseId || !docType || !fileInput.files.length) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            spinner.style.display = 'inline-block';
+            uploadText.textContent = 'Uploading...';
+            uploadProgress.style.display = 'block';
+            
+            // Real upload using API
+            const fd = new FormData();
+            fd.append('file', fileInput.files[0]);
+            fd.append('title', docType);
+            fd.append('description', notes);
+            // optional: case id is not stored in documents table as FK is nullable
+            try {
+                Promise.resolve();
+                await window.RevoAPI.user.documents.upload(fd);
+                showToast('Document uploaded successfully! It is now being processed.', 'success');
+                resetUploadForm();
+                document.getElementById('upload-modal').style.display = 'none';
+                await loadDocuments();
+            } catch(err) {
+                showToast(err?.message||'Upload failed', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                spinner.style.display = 'none';
+                uploadText.textContent = 'Upload Document';
+                uploadProgress.style.display = 'none';
+            }
+        }
+
+        function simulateStatusChange(documentId) {
+            // Simulate status changes over time for demo purposes
+            setTimeout(() => {
+                const docIndex = documentsData.findIndex(doc => doc.id === documentId);
+                if (docIndex !== -1) {
+                    documentsData[docIndex].status = 'under-review';
+                    applyFilters();
+                    showToast(`Document ${documentId} is now under review`, 'info');
+                }
+            }, 5000);
+            
+            setTimeout(() => {
+                const docIndex = documentsData.findIndex(doc => doc.id === documentId);
+                if (docIndex !== -1 && Math.random() > 0.3) { // 70% chance of approval
+                    documentsData[docIndex].status = 'approved';
+                    documentsData[docIndex].reviewed = new Date().toISOString().split('T')[0];
+                    applyFilters();
+                    showToast(`Document ${documentId} has been approved`, 'success');
+                } else if (docIndex !== -1) {
+                    documentsData[docIndex].status = 'rejected';
+                    documentsData[docIndex].reviewed = new Date().toISOString().split('T')[0];
+                    documentsData[docIndex].rejectionReason = 'Document does not meet our requirements. Please upload a clearer version.';
+                    applyFilters();
+                    showToast(`Document ${documentId} was rejected. Check details for more information.`, 'error');
+                }
+            }, 10000);
+        }
+
+        function resetUploadForm() {
+            const form = document.getElementById('upload-form');
+            const fileName = document.getElementById('file-name');
+            const progressFill = document.getElementById('progress-fill');
+            const progressText = document.getElementById('progress-text');
+            const uploadProgress = document.getElementById('upload-progress');
+            const submitBtn = document.getElementById('submit-upload-btn');
+            const spinner = document.getElementById('upload-spinner');
+            const uploadText = document.getElementById('upload-text');
+            
+            form.reset();
+            fileName.textContent = 'No file selected';
+            progressFill.style.width = '0%';
+            progressText.textContent = '0% uploaded';
+            uploadProgress.style.display = 'none';
+            submitBtn.disabled = false;
+            spinner.style.display = 'none';
+            uploadText.textContent = 'Upload Document';
+        }
+
+        function validateFile(file) {
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'application/zip'];
+            
+            if (file.size > maxSize) {
+                showToast('File size must be less than 10MB', 'error');
+                document.getElementById('file-input').value = '';
+                document.getElementById('file-name').textContent = 'No file selected';
+                return false;
+            }
+            
+            if (!allowedTypes.includes(file.type) && !file.name.endsWith('.zip')) {
+                showToast('Please upload PDF, JPEG, PNG, or ZIP files only', 'error');
+                document.getElementById('file-input').value = '';
+                document.getElementById('file-name').textContent = 'No file selected';
+                return false;
+            }
+            
+            return true;
+        }
+
+        function applyFilters() {
+            const caseFilter = document.getElementById('case-filter').value;
+            
+            let filteredDocuments = documentsData;
+            
+            // Apply case filter
+            if (caseFilter !== 'all') {
+                filteredDocuments = filteredDocuments.filter(doc => doc.caseId === caseFilter);
+            }
+            
+            // Apply status filter
+            if (currentStatusFilter !== 'all') {
+                filteredDocuments = filteredDocuments.filter(doc => doc.status === currentStatusFilter);
+            }
+            
+            // Render filtered documents
+            renderDocuments(filteredDocuments);
+        }
+
+        function downloadDocument(docId) {
+            const doc = documentsData.find(d => d.id === docId);
+            if (doc) {
+                showToast(`Downloading ${doc.title}...`, 'info');
+                
+                // Create a temporary link for download
+                const link = document.createElement('a');
+                link.href = doc.downloadUrl;
+                link.download = `${doc.title.replace(/\s+/g, '_')}.${doc.format.toLowerCase()}`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        function viewDocument(docId) {
+            const doc = documentsData.find(d => d.id === docId);
+            if (doc) {
+                currentDocumentId = docId;
+                const detailContent = document.getElementById('detail-content');
+                
+                let statusClass = 'status-pending';
+                let statusText = 'Pending';
+                
+                if (doc.status === 'approved') {
+                    statusClass = 'status-approved';
+                    statusText = 'Approved';
+                } else if (doc.status === 'processing') {
+                    statusClass = 'status-processing';
+                    statusText = 'Processing';
+                } else if (doc.status === 'under-review') {
+                    statusClass = 'status-under-review';
+                    statusText = 'Under Review';
+                } else if (doc.status === 'rejected') {
+                    statusClass = 'status-rejected';
+                    statusText = 'Rejected';
+                }
+                
+                detailContent.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="document-icon">
+                                <i class="fas ${doc.format === 'PDF' ? 'fa-file-pdf' : 'fa-file-archive'}"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--secondary); margin-bottom: 5px;">${doc.title}</h3>
+                                <p style="color: var(--gray);">Case: ${doc.caseId} - ${doc.caseName}</p>
+                            </div>
+                        </div>
+                        <span class="document-status ${statusClass}">${statusText}</span>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <p>${doc.description}</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--gray);">Uploaded</label>
+                            <p style="font-weight: 500;">${formatDate(doc.uploaded)}</p>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--gray);">File Size</label>
+                            <p style="font-weight: 500;">${doc.size}</p>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--gray);">Format</label>
+                            <p style="font-weight: 500;">${doc.format}</p>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--gray);">Type</label>
+                            <p style="font-weight: 500;">${doc.type.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}</p>
+                        </div>
+                    </div>
+                    
+                    ${doc.reviewed ? `
+                    <div style="margin-bottom: 20px;">
+                        <label style="font-size: 0.85rem; color: var(--gray);">Reviewed On</label>
+                        <p style="font-weight: 500;">${formatDate(doc.reviewed)}</p>
+                    </div>
+                    ` : ''}
+                    
+                    ${doc.rejectionReason ? `
+                    <div style="background-color: rgba(239, 68, 68, 0.05); padding: 15px; border-radius: 8px; border-left: 4px solid var(--danger);">
+                        <h4 style="color: var(--danger); margin-bottom: 10px;">Rejection Reason</h4>
+                        <p>${doc.rejectionReason}</p>
+                    </div>
+                    ` : ''}
+                `;
+                
+                document.getElementById('detail-modal').style.display = 'flex';
+            }
+        }
+
+        async function logout() {
+            try { await window.RevoAPI.logout(); } catch(_) {}
+            try {
+                sessionStorage.clear();
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('revo_token');
+            } catch(_){ }
+            window.location.href = 'account-access.html#signin';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = toast.querySelector('.toast-message');
+            const toastIcon = toast.querySelector('.toast-icon');
+            
+            // Set message and type
+            toastMessage.textContent = message;
+            toast.className = `toast ${type}`;
+            
+            // Update icon based on type
+            if (type === 'success') {
+                toastIcon.className = 'fas fa-check-circle toast-icon';
+            } else if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+            } else {
+                toastIcon.className = 'fas fa-info-circle toast-icon';
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+    </script>
+<script defer src="assets/js/api.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

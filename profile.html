@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevoFunds - Profile & Settings</title>
+    <meta name="description" content="RevoFunds Profile: manage your personal info, payment methods, and account settings.">
+    <link rel="canonical" href="https://revofunds.com/profile.html">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0e2e71;
+            --accent: #ff3e00;
+            --accent-light: #ff6b35;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9fafb;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            display: none;
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .user-dropdown a:hover {
+            background: var(--light);
+        }
+        
+        .user-avatar:hover .user-dropdown {
+            display: block;
+        }
+        
+        /* Main Content */
+        .profile-page {
+            padding: 120px 0 50px;
+            flex: 1;
+        }
+        
+        .profile-header {
+            margin-bottom: 30px;
+        }
+        
+        .profile-header h1 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .welcome-message {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* Profile Layout */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-gray);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-method {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--primary);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .payment-method-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-name {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .payment-details {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .payment-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .payment-default {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        /* Bank Details */
+        .bank-details {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .bank-detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            margin-bottom: 10px;
+        }
+        
+        .bank-detail-label {
+            font-weight: 500;
+            color: var(--gray);
+        }
+        
+        .bank-detail-value {
+            font-weight: 500;
+            word-break: break-all;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: var(--accent-light);
+        }
+        
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+        }
+        
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 13px;
+        }
+        
+        .btn-icon {
+            margin-right: 8px;
+        }
+        
+        /* Avatar Section */
+        .avatar-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .avatar-info {
+            flex: 1;
+        }
+        
+        .avatar-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .file-upload.dragover {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .avatar-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-size: cover;
+            background-position: center;
+            border: 3px solid var(--light-gray);
+        }
+        
+        /* Payment Form */
+        .payment-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+        
+        .payment-option.selected {
+            border-color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .payment-option i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .toast.info {
+            border-left: 4px solid var(--info);
+        }
+        
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+        
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+        
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+        
+        .toast.info .toast-icon {
+            color: var(--info);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid white;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .bank-detail-row {
+                grid-template-columns: 1fr;
+                margin-bottom: 15px;
+            }
+            
+            .payment-options {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .profile-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .avatar-section {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .payment-actions {
+                flex-direction: column;
+            }
+            
+            .payment-method-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .payment-icon {
+                margin-bottom: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .payment-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+            
+            .file-upload {
+                padding: 20px;
+            }
+            
+            .profile-card {
+                padding: 20px;
+            }
+            
+            .bank-details {
+                padding: 15px;
+            }
+            
+            .payment-method {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>RevoFunds</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="cases.html">Case Center</a></li>
+                    <li><a href="documents.html">Documents</a></li>
+                    <li><a href="messages.html">Messages</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                </ul>
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">JS
+                        <div class="user-dropdown">
+                            <a href="#" id="profile-link"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="#" id="settings-link"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="profile-page">
+        <div class="container">
+            <div class="profile-header">
+                <h1>Profile & Settings</h1>
+                <p class="welcome-message">Manage your account information and payment methods</p>
+            </div>
+            
+            <div class="profile-container">
+                <!-- Personal Information Card -->
+                <div class="profile-card">
+                    <h2 class="section-title">Personal Information</h2>
+                    
+                    <div class="avatar-section">
+                        <div class="profile-avatar" id="profileAvatar">JS</div>
+                        <div class="avatar-info">
+                            <p class="avatar-text">Upload a photo to personalize your account</p>
+                            <button class="btn btn-light btn-sm" id="editAvatarBtn">
+                                <i class="fas fa-camera btn-icon"></i> Change Photo
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <form id="personalInfoForm">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" value="" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" value="" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="">
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-save btn-icon"></i> Save Changes
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Payment Methods Card -->
+                <div class="profile-card">
+                    <h2 class="section-title">Payment Methods</h2>
+                    
+                    <div class="payment-methods" id="paymentMethodsContainer">
+                        <!-- Payment methods will be dynamically added here -->
+                    </div>
+                    
+                    <button class="btn btn-light" style="width: 100%;" id="addPaymentMethodBtn">
+                        <i class="fas fa-plus btn-icon"></i> Add Payment Method
+                    </button>
+                    
+                    <!-- Bank Transfer Section -->
+                    <h2 class="section-title" style="margin-top: 30px;">Bank Transfer (ACH)</h2>
+                    <p class="welcome-message" style="margin-bottom: 20px;">Use these details for third-party merchant payments via ACH transfer</p>
+                    
+                    <div class="bank-details">
+                        <div class="bank-detail-row">
+                            <div class="bank-detail-label">Bank Name:</div>
+                            <div class="bank-detail-value">Chase Bank</div>
+                        </div>
+                        <div class="bank-detail-row">
+                            <div class="bank-detail-label">Account Holder:</div>
+                            <div class="bank-detail-value">John Smith</div>
+                        </div>
+                        <div class="bank-detail-row">
+                            <div class="bank-detail-label">Account Number:</div>
+                            <div class="bank-detail-value">**** **** **** 7890</div>
+                        </div>
+                        <div class="bank-detail-row">
+                            <div class="bank-detail-label">Routing Number:</div>
+                            <div class="bank-detail-value">021000021</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-light" style="width: 100%;" id="downloadBankDetailsBtn">
+                        <i class="fas fa-download btn-icon"></i> Download Bank Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Avatar Upload Modal -->
+    <div class="modal" id="avatarModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Profile Photo</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="avatar-preview" id="avatarPreview"></div>
+            
+            <div class="file-upload" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop an image here or click to browse</p>
+                <button class="btn btn-light">Select Image</button>
+                <input type="file" class="file-input" id="avatarInput" accept="image/*">
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="btn btn-light" id="cancelAvatarBtn">Cancel</button>
+                <button class="btn" id="saveAvatarBtn">Save Photo</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Payment Method Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Payment Method</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="payment-options">
+                <div class="payment-option" data-type="usdc">
+                    <i class="fab fa-usdc" style="color: #2775CA;"></i>
+                    <span>USDC</span>
+                </div>
+                <div class="payment-option" data-type="btc">
+                    <i class="fab fa-bitcoin" style="color: #F7931A;"></i>
+                    <span>Bitcoin</span>
+                </div>
+                <div class="payment-option" data-type="eth">
+                    <i class="fab fa-ethereum" style="color: #3C3C3D;"></i>
+                    <span>Ethereum</span>
+                </div>
+                <div class="payment-option" data-type="usdt">
+                    <i class="fas fa-dollar-sign" style="color: #26A17B;"></i>
+                    <span>USDT</span>
+                </div>
+                <div class="payment-option" data-type="card">
+                    <i class="far fa-credit-card" style="color: #2563EB;"></i>
+                    <span>Card</span>
+                </div>
+                <div class="payment-option" data-type="bank">
+                    <i class="fas fa-university" style="color: #0e2e71;"></i>
+                    <span>Bank</span>
+                </div>
+            </div>
+            
+            <form id="paymentForm" class="payment-form">
+                <div class="form-group" id="cardNameGroup">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" required>
+                </div>
+                
+                <div class="form-group" id="cardNumberGroup">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                
+                <div class="form-group" id="cryptoAddressGroup" style="display: none;">
+                    <label for="cryptoAddress">Wallet Address</label>
+                    <input type="text" id="cryptoAddress" placeholder="Enter your wallet address" required>
+                </div>
+                
+                <div class="form-group" id="bankAccountGroup" style="display: none;">
+                    <label for="bankAccount">Account Number</label>
+                    <input type="text" id="bankAccount" placeholder="Enter your account number">
+                </div>
+                
+                <div class="form-group" id="bankRoutingGroup" style="display: none;">
+                    <label for="bankRouting">Routing Number</label>
+                    <input type="text" id="bankRouting" placeholder="Enter your routing number">
+                </div>
+                
+                <div class="form-group" id="expiryGroup">
+                    <label for="cardExpiry">Expiration Date</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY" required>
+                </div>
+                
+                <div class="form-group" id="cvvGroup">
+                    <label for="cardCvv">CVV</label>
+                    <input type="text" id="cardCvv" placeholder="123" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="setDefault"> Set as default payment method
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-plus btn-icon"></i> Add Payment Method
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <span class="toast-message">Changes saved successfully!</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const userAvatar = document.getElementById('userAvatar');
+        const profileAvatar = document.getElementById('profileAvatar');
+        const editAvatarBtn = document.getElementById('editAvatarBtn');
+        const avatarModal = document.getElementById('avatarModal');
+        const closeModalBtn = document.querySelectorAll('.close-modal');
+        const cancelAvatarBtn = document.getElementById('cancelAvatarBtn');
+        const saveAvatarBtn = document.getElementById('saveAvatarBtn');
+        const uploadArea = document.getElementById('uploadArea');
+        const avatarInput = document.getElementById('avatarInput');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const personalInfoForm = document.getElementById('personalInfoForm');
+        const toast = document.getElementById('toast');
+        const paymentMethodsContainer = document.getElementById('paymentMethodsContainer');
+        const addPaymentMethodBtn = document.getElementById('addPaymentMethodBtn');
+        const paymentModal = document.getElementById('paymentModal');
+        const paymentForm = document.getElementById('paymentForm');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const downloadBankDetailsBtn = document.getElementById('downloadBankDetailsBtn');
+        
+        // Payment methods data (fetched or user-managed)
+        let paymentMethods = [];
+        let initials = 'U';
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                Promise.resolve();
+                const prof = await window.RevoAPI.user.profile.get();
+                const name = (prof?.name||'').trim();
+                const email = (prof?.email||'').trim();
+                initials = name ? name.split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase() : (email?email[0].toUpperCase():'U');
+            } catch(_) {
+                window.location.href = 'account-access.html#signin';
+                return;
+            }
+            if (userAvatar) userAvatar.textContent = initials;
+            if (profileAvatar) profileAvatar.textContent = initials;
+            // Wire personal info form submit
+            if (personalInfoForm) {
+                personalInfoForm.addEventListener('submit', async function(e){
+                    e.preventDefault();
+                    const nameEl = document.getElementById('fullName');
+                    const phoneEl = document.getElementById('phone');
+                    const payload = { name: nameEl ? nameEl.value : '', phone: phoneEl ? phoneEl.value : '' };
+                    try {
+                        Promise.resolve();
+                        await window.RevoAPI.user.profile.update(payload);
+                        showToast('Profile updated successfully');
+                    } catch(err){
+                        showToast(err?.message||'Failed to update profile', 'error');
+                    }
+                });
+            }
+            // Wire payment preferences
+            if (paymentForm) {
+                paymentForm.addEventListener('submit', async function(e){
+                    e.preventDefault();
+                    const methodType = (document.querySelector('input[name="payment-method"]:checked')||{}).value || '';
+                    const detailsEl = document.getElementById('paymentDetails');
+                    const details = detailsEl ? detailsEl.value : '';
+                    try {
+                        Promise.resolve();
+                        await window.RevoAPI.user.profile.payment({ type: methodType, details });
+                        showToast('Payment preferences saved');
+                        if (paymentModal) paymentModal.style.display = 'none';
+                    } catch(err){
+                        showToast(err?.message||'Failed to save payment preferences', 'error');
+                    }
+                });
+            }
+        });
+        
+        // Render payment methods
+        function renderPaymentMethods() {
+            paymentMethodsContainer.innerHTML = '';
+            
+            if (paymentMethods.length === 0) {
+                paymentMethodsContainer.innerHTML = `
+                    <div class="empty-state" style="text-align: center; padding: 30px; color: var(--gray);">
+                        <i class="fas fa-credit-card" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <p>No payment methods added yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            paymentMethods.forEach(pm => {
+                const paymentMethod = document.createElement('div');
+                paymentMethod.className = 'payment-method';
+                
+                let iconClass = 'fas fa-dollar-sign';
+                let iconColor = '#26A17B';
+                
+                if (pm.type === 'usdc') {
+                    iconClass = 'fab fa-usdc';
+                    iconColor = '#2775CA';
+                } else if (pm.type === 'btc') {
+                    iconClass = 'fab fa-bitcoin';
+                    iconColor = '#F7931A';
+                } else if (pm.type === 'eth') {
+                    iconClass = 'fab fa-ethereum';
+                    iconColor = '#3C3C3D';
+                } else if (pm.type === 'card') {
+                    iconClass = 'far fa-credit-card';
+                    iconColor = '#2563EB';
+                } else if (pm.type === 'bank') {
+                    iconClass = 'fas fa-university';
+                    iconColor = '#0e2e71';
+                }
+                
+                paymentMethod.innerHTML = `
+                    ${pm.default ? '<span class="payment-default">Default</span>' : ''}
+                    <div class="payment-method-header">
+                        <div class="payment-icon" style="color: ${iconColor};">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div class="payment-name">${pm.name}</div>
+                    </div>
+                    <div class="payment-details">
+                        ${pm.details}
+                    </div>
+                    <div class="payment-actions">
+                        <button class="btn btn-light btn-sm set-default-btn" data-id="${pm.id}">
+                            <i class="fas fa-star"></i> Set Default
+                        </button>
+                        <button class="btn btn-light btn-sm remove-btn" data-id="${pm.id}">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                    </div>
+                `;
+                
+                paymentMethodsContainer.appendChild(paymentMethod);
+            });
+            
+            // Add event listeners to buttons
+            document.querySelectorAll('.set-default-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    setDefaultPaymentMethod(id);
+                });
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    removePaymentMethod(id);
+                });
+            });
+        }
+        
+        // Set default payment method
+        function setDefaultPaymentMethod(id) {
+            paymentMethods.forEach(pm => {
+                pm.default = pm.id === id;
+            });
+            renderPaymentMethods();
+            showToast('Default payment method updated', 'success');
+        }
+        
+        // Remove payment method
+        function removePaymentMethod(id) {
+            if (confirm('Are you sure you want to remove this payment method?')) {
+                paymentMethods = paymentMethods.filter(pm => pm.id !== id);
+                renderPaymentMethods();
+                showToast('Payment method removed', 'success');
+            }
+        }
+        
+        // Download bank details
+        function downloadBankDetails() {
+            const bankDetails = `
+                RevoFunds Bank Details
+                ======================
+                
+                Bank Name: Chase Bank
+                Account Holder: John Smith
+                Account Number: **** **** **** 7890
+                Routing Number: 021000021
+                
+                Generated on: ${new Date().toLocaleDateString()}
+            `;
+            
+            const blob = new Blob([bankDetails], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'RevoFunds-Bank-Details.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('Bank details downloaded', 'success');
+        }
+        
+        // Open avatar modal
+        editAvatarBtn.addEventListener('click', () => {
+            avatarModal.style.display = 'flex';
+        });
+        
+        // Open payment modal
+        addPaymentMethodBtn.addEventListener('click', () => {
+            paymentModal.style.display = 'flex';
+            // Select first option by default
+            selectPaymentOption(document.querySelector('.payment-option'));
+            // Reset form
+            paymentForm.reset();
+        });
+        
+        // Close modal events
+        const closeModals = () => {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        };
+        
+        closeModalBtn.forEach(btn => {
+            btn.addEventListener('click', closeModals);
+        });
+        
+        cancelAvatarBtn.addEventListener('click', closeModals);
+        
+        // Payment option selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                selectPaymentOption(this);
+            });
+        });
+        
+        function selectPaymentOption(option) {
+            // Remove selected class from all options
+            paymentOptions.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            option.classList.add('selected');
+            
+            // Show/hide form fields based on selection
+            const type = option.getAttribute('data-type');
+            const isCrypto = ['usdc', 'btc', 'eth', 'usdt'].includes(type);
+            const isCard = type === 'card';
+            const isBank = type === 'bank';
+            
+            document.getElementById('cardNameGroup').style.display = isCard ? 'block' : 'none';
+            document.getElementById('cardNumberGroup').style.display = isCard ? 'block' : 'none';
+            document.getElementById('cryptoAddressGroup').style.display = isCrypto ? 'block' : 'none';
+            document.getElementById('bankAccountGroup').style.display = isBank ? 'block' : 'none';
+            document.getElementById('bankRoutingGroup').style.display = isBank ? 'block' : 'none';
+            document.getElementById('expiryGroup').style.display = isCard ? 'block' : 'none';
+            document.getElementById('cvvGroup').style.display = isCard ? 'block' : 'none';
+            
+            // Set required fields
+            document.getElementById('cardNumber').required = isCard;
+            document.getElementById('cryptoAddress').required = isCrypto;
+            document.getElementById('bankAccount').required = isBank;
+            document.getElementById('bankRouting').required = isBank;
+            document.getElementById('cardExpiry').required = isCard;
+            document.getElementById('cardCvv').required = isCard;
+        }
+        
+        // File upload handling
+        uploadArea.addEventListener('click', () => {
+            avatarInput.click();
+        });
+        
+        avatarInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    avatarPreview.style.backgroundImage = `url(${e.target.result})`;
+                }
+                
+                reader.readAsDataURL(this.files[0]);
+            }
+        });
+        
+        // Drag and drop for file upload
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+            uploadArea.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+            uploadArea.classList.remove('dragover');
+        }
+        
+        uploadArea.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length) {
+                avatarInput.files = files;
+                
+                const event = new Event('change');
+                avatarInput.dispatchEvent(event);
+            }
+        }
+        
+        // Save avatar
+        saveAvatarBtn.addEventListener('click', () => {
+            if (avatarPreview.style.backgroundImage) {
+                const avatarUrl = avatarPreview.style.backgroundImage.slice(5, -2);
+                profileAvatar.style.backgroundImage = `url(${avatarUrl})`;
+                userAvatar.style.backgroundImage = `url(${avatarUrl})`;
+                
+                // Hide initials when image is set
+                profileAvatar.textContent = '';
+                userAvatar.textContent = '';
+                
+                showToast('Profile photo updated successfully!', 'success');
+                closeModals();
+            } else {
+                showToast('Please select an image first', 'error');
+            }
+        });
+        
+        // Fetch and render profile from API
+        document.addEventListener('DOMContentLoaded', async function(){
+            try {
+                // Ensure CSRF for subsequent modifying calls and fetch profile
+                Promise.resolve();
+                const profile = await window.RevoAPI.user.profile.get();
+                // Expecting { id, role, name, email, phone, status, created_at }
+                const nameParts = (profile.name||'').trim().split(/\s+/);
+                document.getElementById('firstName').value = nameParts.slice(0, -1).join(' ') || (nameParts[0]||'');
+                document.getElementById('lastName').value  = nameParts.length>1 ? nameParts.slice(-1).join(' ') : '';
+                document.getElementById('email').value     = profile.email||'';
+                document.getElementById('phone').value     = profile.phone||'';
+                // Update avatar initials
+                const initials = (profile.name||'').split(' ').map(s=>s[0]).join('').slice(0,2).toUpperCase() || 'U';
+                userAvatar.firstChild && (userAvatar.firstChild.nodeType===3) ? (userAvatar.firstChild.nodeValue=initials) : (userAvatar.textContent=initials);
+                profileAvatar.textContent = initials;
+            } catch (e) {
+                // If unauthorized, redirect to sign-in
+                showToast(e.message||'Please sign in', 'error');
+                setTimeout(()=>{ location.href='account-access.html#signin'; }, 1000);
+            }
+        });
+
+        // Save personal info -> PUT /api/user/profile.php
+        personalInfoForm.addEventListener('submit', async function(e){
+            e.preventDefault();
+            try{
+                await window.RevoAPI.user.profile.update({
+                    name: `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`.trim(),
+                    phone: document.getElementById('phone').value
+                });
+                showToast('Profile updated', 'success');
+            }catch(err){
+                showToast(err.message||'Failed to save', 'error');
+            }
+        });
+
+        // Logout (user pages)
+        document.getElementById('logout-btn')?.addEventListener('click', async function(e){
+            e.preventDefault();
+            try{ await window.RevoAPI.logout(); }catch(_){ }
+            sessionStorage.clear();
+            localStorage.removeItem('revo_token');
+            location.href='account-access.html#signin';
+        });
+        
+        // Add payment method
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const selectedOption = document.querySelector('.payment-option.selected');
+            if (!selectedOption) {
+                showToast('Please select a payment method type', 'error');
+                return;
+            }
+            
+            const type = selectedOption.getAttribute('data-type');
+            const setDefault = document.getElementById('setDefault').checked;
+            
+            // Validate required fields
+            if (type === 'card') {
+                const cardNumber = document.getElementById('cardNumber').value;
+                const cardExpiry = document.getElementById('cardExpiry').value;
+                const cardCvv = document.getElementById('cardCvv').value;
+                
+                if (!cardNumber || !cardExpiry || !cardCvv) {
+                    showToast('Please fill all required fields for card', 'error');
+                    return;
+                }
+            } else if (['usdc', 'btc', 'eth', 'usdt'].includes(type)) {
+                const cryptoAddress = document.getElementById('cryptoAddress').value;
+                if (!cryptoAddress) {
+                    showToast('Please enter a wallet address', 'error');
+                    return;
+                }
+            } else if (type === 'bank') {
+                const bankAccount = document.getElementById('bankAccount').value;
+                const bankRouting = document.getElementById('bankRouting').value;
+                if (!bankAccount || !bankRouting) {
+                    showToast('Please fill all required fields for bank account', 'error');
+                    return;
+                }
+            }
+            
+            // Generate details based on type
+            let name = '';
+            let details = '';
+            
+            if (type === 'card') {
+                name = 'Debit Card';
+                const cardNumber = document.getElementById('cardNumber').value;
+                details = `**** **** **** ${cardNumber.slice(-4)} (Exp: ${document.getElementById('cardExpiry').value})`;
+            } else if (['usdc', 'btc', 'eth', 'usdt'].includes(type)) {
+                name = type.toUpperCase();
+                details = document.getElementById('cryptoAddress').value;
+            } else if (type === 'bank') {
+                name = 'Bank Account';
+                const bankAccount = document.getElementById('bankAccount').value;
+                details = `****${bankAccount.slice(-4)} (Routing: ${document.getElementById('bankRouting').value})`;
+            }
+            
+            // Create new payment method
+            const newPaymentMethod = {
+                id: 'pm' + Date.now(),
+                type: type,
+                name: name,
+                details: details,
+                default: setDefault || paymentMethods.length === 0 // Set as default if first payment method
+            };
+            
+            // If setting as default, remove default from others
+            if (setDefault) {
+                paymentMethods.forEach(pm => {
+                    pm.default = false;
+                });
+            }
+            
+            // Add to payment methods
+            paymentMethods.push(newPaymentMethod);
+            
+            // Update UI
+            renderPaymentMethods();
+            
+            // Close modal and show success message
+            closeModals();
+            showToast('Payment method added successfully!', 'success');
+            
+            // Reset form
+            paymentForm.reset();
+        });
+        
+        // Download bank details
+        downloadBankDetailsBtn.addEventListener('click', downloadBankDetails);
+        
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toastIcon = toast.querySelector('.toast-icon');
+            
+            // Set toast type and message
+            toast.className = 'toast';
+            toast.classList.add(type);
+            toast.querySelector('.toast-message').textContent = message;
+            
+            // Update icon based on type
+            toastIcon.className = 'fas toast-icon';
+            
+            if (type === 'success') {
+                toastIcon.classList.add('fa-check-circle');
+            } else if (type === 'error') {
+                toastIcon.classList.add('fa-exclamation-circle');
+            } else {
+                toastIcon.classList.add('fa-info-circle');
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Navigation
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (confirm('Are you sure you want to logout?')) {
+                showToast('Logging out...', 'info');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }
+        });
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPaymentMethods();
+        });
+    </script>
+<script defer src="assets/js/api.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "patched_api_php_files": [
+    "api/admin/cases.php",
+    "api/admin/dashboard.php",
+    "api/admin/reports.php",
+    "api/admin/settings.php",
+    "api/admin/specialists.php",
+    "api/admin/users.php",
+    "api/auth/admin_login.php",
+    "api/auth/csrf.php",
+    "api/auth/login.php",
+    "api/auth/logout.php",
+    "api/auth/register.php",
+    "api/public/evaluation.php",
+    "api/user/cases.php",
+    "api/user/dashboard.php",
+    "api/user/documents.php",
+    "api/user/messages.php",
+    "api/user/profile.php",
+    "api/user/threads.php",
+    "api/auth/me.php"
+  ],
+  "js_changed_files": [
+    "assets/js/api.js"
+  ],
+  "added_files": [
+    "lib/csrf_origin.php",
+    "api/auth/me.php"
+  ],
+  "notes": [
+    "Added token-less CSRF guard via Origin/Referer check.",
+    "Hardened session cookies to SameSite=Strict, HttpOnly, Secure (when HTTPS).",
+    "CORS restricted to same origin; credentials enabled.",
+    "Removed X-CSRF-Token usage from JS and set fetch to send credentials."
+  ]
+}

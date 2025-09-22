@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevoFunds - Messages</title>
+    <meta name="description" content="RevoFunds Messages: view and send secure messages with your specialists.">
+    <link rel="canonical" href="https://revofunds.com/messages.html">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0e2e71;
+            --accent: #ff3e00;
+            --accent-light: #ff6b35;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9fafb;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            display: none;
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .user-dropdown a:hover {
+            background: var(--light);
+        }
+        
+        .user-avatar:hover .user-dropdown {
+            display: block;
+        }
+        
+        /* Main Content */
+        .messages-page {
+            padding: 120px 0 50px;
+            flex: 1;
+            display: flex;
+        }
+        
+        .messages-container {
+            display: flex;
+            gap: 25px;
+            height: calc(100vh - 200px);
+            width: 100%;
+        }
+        
+        /* Conversations Sidebar */
+        .conversations-sidebar {
+            width: 350px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .conversations-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .conversations-header h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .conversations-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+        
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .conversation-item:hover {
+            background-color: var(--light);
+        }
+        
+        .conversation-item.active {
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+        
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .conversation-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .conversation-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .conversation-preview {
+            font-size: 0.9rem;
+            color: var(--gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .conversation-meta {
+            text-align: right;
+            margin-left: 15px;
+        }
+        
+        .conversation-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .unread-count {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        /* Chat Container */
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .chat-partner {
+            display: flex;
+            align-items: center;
+        }
+        
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        
+        .chat-info h3 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 3px;
+        }
+        
+        .chat-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .chat-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .chat-action-btn {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .chat-action-btn:hover {
+            color: var(--primary);
+        }
+        
+        .messages-container {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .message.received {
+            align-self: flex-start;
+            background-color: var(--light);
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message.sent {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message-time {
+            font-size: 0.75rem;
+            margin-top: 5px;
+            opacity: 0.8;
+            text-align: right;
+        }
+        
+        .message-input-container {
+            padding: 20px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .message-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            min-height: 50px;
+            max-height: 120px;
+        }
+        
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .send-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .send-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* New Message Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .toast.info {
+            border-left: 4px solid var(--info);
+        }
+        
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+        
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+        
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+        
+        .toast.info .toast-icon {
+            color: var(--info);
+        }
+        
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            padding: 40px;
+            color: var(--gray);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--light-gray);
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .messages-container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .conversations-sidebar {
+                width: 100%;
+                height: 300px;
+                margin-bottom: 25px;
+            }
+            
+            .chat-container {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .messages-page {
+                padding: 100px 0 30px;
+            }
+            
+            .conversation-item {
+                padding: 12px 15px;
+            }
+            
+            .conversation-avatar {
+                width: 40px;
+                height: 40px;
+                margin-right: 12px;
+            }
+            
+            .chat-header {
+                padding: 15px;
+            }
+            
+            .chat-avatar {
+                width: 40px;
+                height: 40px;
+                margin-right: 12px;
+            }
+            
+            .messages-container {
+                padding: 15px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+            
+            .message-input-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>RevoFunds</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="cases.html">Case Center</a></li>
+                    <li><a href="documents.html">Documents</a></li>
+                    <li><a href="messages.html" class="active">Messages</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                </ul>
+                <div class="user-menu">
+                    <div class="user-avatar">JS
+                        <div class="user-dropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Messages Content -->
+    <div class="messages-page">
+        <div class="container">
+            <div class="messages-container">
+                <!-- Conversations Sidebar -->
+                <div class="conversations-sidebar">
+                    <div class="conversations-header">
+                        <h2>Messages</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search conversations..." id="search-conversations">
+                        </div>
+                    </div>
+                    <div class="conversations-list" id="conversations-list">
+                        <!-- Conversations will be loaded here dynamically -->
+                    </div>
+                </div>
+                
+                <!-- Chat Container -->
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-partner">
+                            <div class="chat-avatar" id="chat-avatar">ES</div>
+                            <div class="chat-info">
+                                <h3 id="chat-partner-name">Emma Stevens</h3>
+                                <p id="chat-partner-role">Case Specialist</p>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="chat-action-btn" id="new-message-btn" title="New Message">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="chat-action-btn" id="call-btn" title="Voice Call">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button class="chat-action-btn" id="video-btn" title="Video Call">
+                                <i class="fas fa-video"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="messages-container" id="messages-container">
+                        <!-- Messages will be loaded here dynamically -->
+                        
+                        <!-- Empty state (initially visible) -->
+                        <div class="empty-state" id="empty-state">
+                            <i class="fas fa-comments"></i>
+                            <h3>No conversation selected</h3>
+                            <p>Select a conversation from the list or start a new one</p>
+                        </div>
+                    </div>
+                    
+                    <div class="message-input-container">
+                        <textarea class="message-input" placeholder="Type your message here..." id="message-input"></textarea>
+                        <button class="send-btn" id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Message Modal -->
+    <div class="modal" id="new-message-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">New Message</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="new-message-form">
+                <div class="form-group">
+                    <label for="recipient">Recipient</label>
+                    <select id="recipient" required>
+                        <option value="">Select a recipient</option>
+                        <option value="ES">Emma Stevens - Case Specialist</option>
+                        <option value="MS">Michael Smith - Legal Department</option>
+                        <option value="SJ">Sarah Johnson - Recovery Analyst</option>
+                        <option value="DW">David Wilson - Documentation Specialist</option>
+                        <option value="RS">RevoFunds Support</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="related-case">Related Case (Optional)</label>
+                    <select id="related-case">
+                        <option value="">Select a case (optional)</option>
+                        <option value="RV-2023-0872">RV-2023-0872 (Cryptocurrency Recovery)</option>
+                        <option value="RV-2023-0925">RV-2023-0925 (Investment Fraud)</option>
+                        <option value="RV-2023-0741">RV-2023-0741 (Romance Scam)</option>
+                        <option value="RV-2023-0888">RV-2023-0888 (Phishing Scheme)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message-content">Message</label>
+                    <textarea id="message-content" placeholder="Type your message here..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <div class="toast-message"></div>
+    </div>
+
+    <script>
+        // Live state
+        let conversationsData = [];
+        let currentUserId = null;
+
+        // Check if we have a specialist from the case center page
+        const specialistFromUrl = localStorage.getItem('selectedSpecialist');
+        let currentConversationId = null;
+        let currentRecipient = null;
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            const ok = await initPage();
+            if (!ok) return;
+            setupEventListeners();
+            await loadConversations();
+        });
+
+        async function initPage() {
+            try {
+                Promise.resolve();
+                const prof = await window.RevoAPI.user.profile.get();
+                currentUserId = prof?.id || null;
+                const name = (prof?.name||'').trim();
+                const email = (prof?.email||'').trim();
+                const avatar = document.querySelector('.user-avatar');
+                if (avatar) {
+                    const initials = name ? name.split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase() : (email?email[0].toUpperCase():'U');
+                    avatar.textContent = initials;
+                }
+                return true;
+            } catch(e) {
+                window.location.href = 'account-access.html#signin';
+                return false;
+            }
+        }
+
+        function setupEventListeners() {
+            // New message button
+            const newMsgBtn = document.getElementById('new-message-btn');
+            if (newMsgBtn) {
+                newMsgBtn.addEventListener('click', function() {
+                    document.getElementById('new-message-modal').style.display = 'flex';
+                });
+            }
+            
+            // Call buttons
+            const callBtn = document.getElementById('call-btn');
+            if (callBtn) callBtn.addEventListener('click', function() {
+                if (currentConversationId) {
+                    showToast('Starting voice call...', 'info');
+                } else {
+                    showToast('Please select a conversation first', 'error');
+                }
+            });
+            
+            const videoBtn = document.getElementById('video-btn');
+            if (videoBtn) videoBtn.addEventListener('click', function() {
+                if (currentConversationId) {
+                    showToast('Starting video call...', 'info');
+                } else {
+                    showToast('Please select a conversation first', 'error');
+                }
+            });
+            
+            // Send message button
+            const sendBtn = document.getElementById('send-btn');
+            if (sendBtn) sendBtn.addEventListener('click', function() { sendMessage(); });
+            
+            // Send message on Enter key (but allow Shift+Enter for new line)
+            const msgInput = document.getElementById('message-input');
+            if (msgInput) msgInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Close modals
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                });
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target.matches('.modal')) {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                }
+            });
+            
+            // New message form submission
+            const newMsgForm = document.getElementById('new-message-form');
+            if (newMsgForm) newMsgForm.addEventListener('submit', function(e) { e.preventDefault(); createNewConversation(); });
+            
+            // Search conversations
+            document.getElementById('search-conversations').addEventListener('input', function() {
+                searchConversations(this.value);
+            });
+            
+            // Navigation links: allow default navigation via href
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(_) {
+                    // Allow default navigation; no interception
+                });
+            });
+            
+            // User dropdown links: allow default navigation (logout handled separately)
+            document.querySelectorAll('.user-dropdown a').forEach(link => {
+                link.addEventListener('click', function(_) {
+                    // Allow default navigation
+                });
+            });
+            
+            // Logout functionality
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) logoutBtn.addEventListener('click', function(e) { e.preventDefault(); logout(); });
+        }
+
+        function renderConversations(conversations) {
+            const conversationsList = document.getElementById('conversations-list');
+            conversationsList.innerHTML = '';
+            
+            if (conversations.length === 0) {
+                conversationsList.innerHTML = `
+                    <div class="empty-state" style="padding: 20px;">
+                        <i class="fas fa-comments"></i>
+                        <p>No conversations found</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            conversations.forEach(conversation => {
+                const conversationItem = document.createElement('div');
+                conversationItem.className = `conversation-item ${conversation.id === currentConversationId ? 'active' : ''}`;
+                conversationItem.setAttribute('data-conversation-id', conversation.id);
+                
+                const time = formatTime(conversation.timestamp);
+                const preview = conversation.lastMessage.length > 50 ? 
+                    conversation.lastMessage.substring(0, 50) + '...' : conversation.lastMessage;
+                
+                conversationItem.innerHTML = `
+                    <div class="conversation-avatar">${conversation.participant.avatar}</div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">${conversation.participant.name}</div>
+                        <div class="conversation-preview">${preview}</div>
+                    </div>
+                    <div class="conversation-meta">
+                        <div class="conversation-time">${time}</div>
+                        ${conversation.unread > 0 ? `<div class="unread-count">${conversation.unread}</div>` : ''}
+                    </div>
+                `;
+                
+                conversationItem.addEventListener('click', function() {
+                    selectConversation(conversation.id);
+                });
+                
+                conversationsList.appendChild(conversationItem);
+            });
+        }
+
+        async function selectConversation(conversationId) {
+            const conversation = conversationsData.find(conv => conv.id === conversationId);
+            if (!conversation) return;
+            
+            // Update active conversation
+            currentConversationId = conversationId;
+            currentRecipient = conversation.participant;
+            
+            // Update UI
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            document.querySelector(`.conversation-item[data-conversation-id="${conversationId}"]`).classList.add('active');
+            
+            // Update chat header
+            document.getElementById('chat-avatar').textContent = conversation.participant.avatar;
+            document.getElementById('chat-partner-name').textContent = conversation.participant.name;
+            document.getElementById('chat-partner-role').textContent = conversation.participant.role;
+            
+            // Load messages from API for this thread
+            try {
+                const res = await window.RevoAPI.user.messages.list(conversationId);
+                const items = Array.isArray(res?.items) ? res.items : (Array.isArray(res) ? res : []);
+                const messages = items.map(m => ({
+                    id: m.id,
+                    sender_id: m.sender_id,
+                    content: m.content,
+                    timestamp: m.created_at ? new Date((m.created_at*1000)||m.created_at).toISOString() : new Date().toISOString()
+                }));
+                renderMessages(messages);
+            } catch(e) {
+                renderMessages([]);
+            }
+            
+            // Hide empty state
+            document.getElementById('empty-state').style.display = 'none';
+            
+            // Mark messages as read
+            markMessagesAsRead(conversationId);
+            
+            // Update unread count
+            updateUnreadCounts();
+        }
+
+        function renderMessages(messages) {
+            const messagesContainer = document.getElementById('messages-container');
+            messagesContainer.innerHTML = '';
+            
+            messages.forEach(message => {
+                const messageElement = document.createElement('div');
+                const isSent = (message.sender_id && currentUserId) ? (String(message.sender_id) === String(currentUserId)) : false;
+                messageElement.className = `message ${isSent ? 'sent' : 'received'}`;
+                
+                const time = formatTime(message.timestamp);
+                
+                messageElement.innerHTML = `
+                    <div class="message-content">${message.content}</div>
+                    <div class="message-time">${time}</div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+            });
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const messageInput = document.getElementById('message-input');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            if (!currentConversationId) {
+                showToast('Please select a conversation first', 'error');
+                return;
+            }
+            
+            try {
+                Promise.resolve();
+                await window.RevoAPI.user.messages.send(currentConversationId, message);
+                messageInput.value = '';
+                // Reload messages for this conversation
+                await selectConversation(currentConversationId);
+            } catch(e) {
+                showToast(e?.message||'Failed to send message', 'error');
+            }
+        }
+
+        function simulateReply(conversation) {
+            setTimeout(() => {
+                const replies = [
+                    "Thanks for your message. I'll look into this and get back to you soon.",
+                    "I've noted your question and will follow up with the relevant department.",
+                    "Thank you for the information. This helps with your case.",
+                    "I appreciate your patience. We're working diligently on your case.",
+                    "I'll check the status of this and update you shortly."
+                ];
+                
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                
+                const replyMessage = {
+                    id: `msg-${Date.now()}`,
+                    sender: conversation.participant.id,
+                    content: randomReply,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                conversation.messages.push(replyMessage);
+                conversation.lastMessage = randomReply;
+                conversation.timestamp = new Date().toISOString();
+                conversation.unread += 1;
+                
+                // Update UI
+                renderMessages(conversation.messages);
+                renderConversations(conversationsData);
+                
+                // Show notification
+                showToast(`New message from ${conversation.participant.name}`, 'info');
+            }, 2000);
+        }
+
+        async function createNewConversation() {
+            const recipientSelect = document.getElementById('recipient');
+            const caseSelect = document.getElementById('related-case');
+            const messageContent = document.getElementById('message-content');
+            
+            const recipientId = recipientSelect.value;
+            const caseId = caseSelect.value;
+            const message = messageContent.value.trim();
+            
+            if (!recipientId || !message) {
+                showToast('Please select a recipient and enter a message', 'error');
+                return;
+            }
+            
+            // Find recipient details
+            const recipientOptions = {
+                'ES': { name: 'Emma Stevens', role: 'Case Specialist', avatar: 'ES' },
+                'MS': { name: 'Michael Smith', role: 'Legal Department', avatar: 'MS' },
+                'SJ': { name: 'Sarah Johnson', role: 'Recovery Analyst', avatar: 'SJ' },
+                'DW': { name: 'David Wilson', role: 'Documentation Specialist', avatar: 'DW' },
+                'RS': { name: 'RevoFunds Support', role: 'Support Team', avatar: 'RS' }
+            };
+            
+            const recipient = recipientOptions[recipientId];
+            
+            // Check if conversation already exists
+            let existingConversation = conversationsData.find(conv => 
+                conv.participant.id === recipientId
+            );
+            
+            try {
+                Promise.resolve();
+                // Create a new thread on the backend
+                const subject = `Conversation with ${recipient.name}`;
+                const threadRes = await window.RevoAPI.user.threads.create({ subject, case_id: caseId || null });
+                const threadId = threadRes?.id;
+                if (!threadId) throw new Error('Failed to create thread');
+                // Send the first message
+                await window.RevoAPI.user.messages.send(threadId, message);
+                // Reload conversations and open the new one
+                await loadConversations();
+                await selectConversation(threadId);
+                // Close modal and reset form
+                document.getElementById('new-message-modal').style.display = 'none';
+                document.getElementById('new-message-form').reset();
+                showToast('Message sent successfully', 'success');
+            } catch (e) {
+                showToast(e?.message||'Failed to start conversation', 'error');
+            }
+        }
+
+        function searchConversations(query) {
+            if (!query) {
+                renderConversations(conversationsData);
+                return;
+            }
+            
+            const filteredConversations = conversationsData.filter(conversation => {
+                const searchableText = `
+                    ${conversation.participant.name}
+                    ${conversation.participant.role}
+                    ${conversation.lastMessage}
+                    ${conversation.caseId || ''}
+                `.toLowerCase();
+                
+                return searchableText.includes(query.toLowerCase());
+            });
+            
+            renderConversations(filteredConversations);
+        }
+
+        function markMessagesAsRead(conversationId) {
+            const conversation = conversationsData.find(conv => conv.id === conversationId);
+            if (conversation && conversation.unread > 0) {
+                conversation.unread = 0;
+                
+                // Mark all messages as read
+                conversation.messages.forEach(message => {
+                    message.read = true;
+                });
+                
+                // Update UI
+                renderConversations(conversationsData);
+            }
+        }
+
+        function updateUnreadCounts() {
+            const totalUnread = conversationsData.reduce((total, conversation) => {
+                return total + conversation.unread;
+            }, 0);
+            
+            // Update tab title with unread count
+            if (totalUnread > 0) {
+                document.title = `(${totalUnread}) RevoFunds - Messages`;
+            } else {
+                document.title = 'RevoFunds - Messages';
+            }
+        }
+
+        async function logout() {
+            try { await window.RevoAPI.logout(); } catch(_) {}
+            try {
+                sessionStorage.clear();
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('revo_token');
+            } catch(_){ }
+            window.location.href = 'account-access.html#signin';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = toast.querySelector('.toast-message');
+            const toastIcon = toast.querySelector('.toast-icon');
+            
+            // Set message and type
+            toastMessage.textContent = message;
+            toast.className = `toast ${type}`;
+            
+            // Update icon based on type
+            if (type === 'success') {
+                toastIcon.className = 'fas fa-check-circle toast-icon';
+            } else if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+            } else {
+                toastIcon.className = 'fas fa-info-circle toast-icon';
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            const diffInHours = diff / (1000 * 60 * 60);
+            
+            if (diffInHours < 24) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } else if (diffInHours < 48) {
+                return 'Yesterday';
+            } else {
+                return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+            }
+        }
+    </script>
+<script defer src="assets/js/api.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

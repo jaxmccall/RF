@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevoFunds - Resources</title>
+    <meta name="description" content="RevoFunds Resources: guides, FAQs, templates, and support for recovery cases.">
+    <link rel="canonical" href="https://revofunds.com/resources.html">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0e2e71;
+            --accent: #ff3e00;
+            --accent-light: #ff6b35;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9fafb;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            display: none;
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .user-dropdown a:hover {
+            background: var(--light);
+        }
+        
+        .user-avatar:hover .user-dropdown {
+            display: block;
+        }
+        
+        /* Main Content */
+        .resources-page {
+            padding: 120px 0 50px;
+        }
+        
+        .resources-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .resources-header h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .resources-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .resource-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .resource-title {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .resource-desc {
+            color: var(--gray);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        
+        .resource-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .resource-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .resource-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .resource-btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        .resource-btn-outline:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: var(--light);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-toggle i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-toggle {
+            transition: transform 0.3s;
+        }
+        
+        /* Support Section */
+        .support-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+        }
+        
+        .support-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .support-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .support-desc {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .support-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .support-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px;
+            background: var(--light);
+            border-radius: 12px;
+            min-width: 200px;
+            transition: all 0.3s;
+        }
+        
+        .support-option:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .support-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .support-option-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .support-option-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .toast.info {
+            border-left: 4px solid var(--info);
+        }
+        
+        .toast-icon {
+            font-size: 1.2rem;
+        }
+        
+        .toast.success .toast-icon {
+            color: var(--success);
+        }
+        
+        .toast.error .toast-icon {
+            color: var(--danger);
+        }
+        
+        .toast.info .toast-icon {
+            color: var(--info);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 2px solid white;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .resources-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .resources-header h1 {
+                font-size: 2rem;
+            }
+            
+            .resources-header p {
+                font-size: 1rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .resource-actions {
+                flex-direction: column;
+            }
+            
+            .support-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .support-option {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .faq-question {
+                padding: 15px;
+            }
+            
+            .support-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>RevoFunds</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="cases.html">Case Center</a></li>
+                    <li><a href="documents.html">Documents</a></li>
+                    <li><a href="messages.html">Messages</a></li>
+                    <li><a href="resources.html" class="active">Resources</a></li>
+                </ul>
+                <div class="user-menu">
+                    <div class="user-avatar">JS
+                        <div class="user-dropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Resources Content -->
+    <div class="resources-page">
+        <div class="container">
+            <div class="resources-header">
+                <h1>Help & Resources</h1>
+                <p>Find guides, FAQs, and support resources to help you through the recovery process</p>
+            </div>
+            
+            <!-- Resources Grid -->
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="resource-title">Recovery Process Guide</h3>
+                    <p class="resource-desc">Step-by-step guide to understanding how the fund recovery process works, what to expect, and how to prepare.</p>
+                    <div class="resource-actions">
+                        <button class="resource-btn" data-action="view" data-resource="guide">
+                            <span class="btn-text">View Guide</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button class="resource-btn resource-btn-outline" data-action="download" data-resource="guide">
+                            <span class="btn-text">Download PDF</span>
+                            <span class="spinner"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3 class="resource-title">Documentation Templates</h3>
+                    <p class="resource-desc">Access ready-to-use templates for all the documents you need to submit for your recovery case.</p>
+                    <div class="resource-actions">
+                        <button class="resource-btn" data-action="view" data-resource="templates">
+                            <span class="btn-text">View Templates</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button class="resource-btn resource-btn-outline" data-action="download" data-resource="templates">
+                            <span class="btn-text">Download All</span>
+                            <span class="spinner"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="resource-title">Educational Resources</h3>
+                    <p class="resource-desc">Learn how to identify and avoid financial scams with our comprehensive educational materials.</p>
+                    <div class="resource-actions">
+                        <button class="resource-btn" data-action="view" data-resource="education">
+                            <span class="btn-text">Learn More</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button class="resource-btn resource-btn-outline" data-action="view" data-resource="videos">
+                            <span class="btn-text">Watch Videos</span>
+                            <span class="spinner"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="resource-title">Legal Resources</h3>
+                    <p class="resource-desc">Understand your legal rights and options when it comes to financial fraud recovery.</p>
+                    <div class="resource-actions">
+                        <button class="resource-btn" data-action="view" data-resource="legal">
+                            <span class="btn-text">Explore Options</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button class="resource-btn resource-btn-outline" data-action="find" data-resource="lawyers">
+                            <span class="btn-text">Find Lawyers</span>
+                            <span class="spinner"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="resource-title">Case Status Explained</h3>
+                    <p class="resource-desc">Learn what each status means in the recovery process and what to expect at each stage.</p>
+                    <div class="resource-actions">
+                        <button class="resource-btn" data-action="view" data-resource="status">
+                            <span class="btn-text">View Details</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button class="resource-btn resource-btn-outline" data-action="download" data-resource="status-guide">
+                            <span class="btn-text">Download Guide</span>
+                            <span class="spinner"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="resource-title">Community Support</h3>
+                    <p class="resource-desc">Connect with others who have gone through similar experiences and share advice.</p>
+                    <div class="resource-actions">
+                        <button class="resource-btn" data-action="view" data-resource="community">
+                            <span class="btn-text">Join Community</span>
+                            <span class="spinner"></span>
+                        </button>
+                        <button class="resource-btn resource-btn-outline" data-action="view" data-resource="stories">
+                            <span class="btn-text">Read Stories</span>
+                            <span class="spinner"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How long does the recovery process typically take?
+                            <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>The recovery process timeline varies depending on the complexity of your case, the type of scam, and the cooperation of financial institutions. On average, cases take between 3-9 months. Simple cases might be resolved in as little as 2 months, while more complex cases involving international transactions can take up to 12 months.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What documents do I need to provide?
+                            <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Typically, you'll need to provide: proof of identity (government-issued ID), proof of transactions (bank statements, transfer confirmations), any communication with the scammer (emails, messages), and a detailed statement of events. Our document center provides templates and guidance for all required documentation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What are my chances of recovering my funds?
+                            <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Recovery success rates vary based on several factors including how quickly you reported the scam, the payment method used, and whether the funds can be traced. On average, we achieve full or partial recovery in approximately 65% of cases. Early reporting significantly increases success chances.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Are there any upfront fees or costs?
+                            <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>RevoFunds operates on a success-fee basis. There are no upfront costs or fees to begin your case. We only charge a fee if we successfully recover your funds. Our standard fee is 20% of recovered amounts, with no hidden charges or additional costs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How do I communicate with my case specialist?
+                            <span class="faq-toggle"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can communicate with your case specialist through the Messages section of your dashboard. Specialists typically respond within 24-48 hours. For urgent matters, you can request a scheduled phone call through the messaging system. All communication is encrypted and secure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Support Section -->
+            <div class="support-section">
+                <div class="support-content">
+                    <h2 class="support-title">Need Additional Support?</h2>
+                    <p class="support-desc">Our team is here to help you through every step of the recovery process</p>
+                    
+                    <div class="support-options">
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h4 class="support-option-title">Message Support</h4>
+                            <p class="support-option-desc">Get answers to your questions through our secure messaging system</p>
+                            <button class="resource-btn" id="message-support-btn">
+                                <span class="btn-text">Send Message</span>
+                                <span class="spinner"></span>
+                            </button>
+                        </div>
+                        
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h4 class="support-option-title">Schedule a Call</h4>
+                            <p class="support-option-desc">Book a phone consultation with your case specialist</p>
+                            <button class="resource-btn" id="schedule-call-btn">
+                                <span class="btn-text">Schedule Now</span>
+                                <span class="spinner"></span>
+                            </button>
+                        </div>
+                        
+                        <div class="support-option">
+                            <div class="support-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h4 class="support-option-title">Email Support</h4>
+                            <p class="support-option-desc">Reach out to our support team for general inquiries</p>
+                            <button class="resource-btn" id="email-support-btn">
+                                <span class="btn-text">Contact Us</span>
+                                <span class="spinner"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle toast-icon"></i>
+        <div class="toast-message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the page
+            initPage();
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        function initPage() {
+            // Simulate loading user data
+            const userData = JSON.parse(localStorage.getItem('user') || '{}');
+            if (userData.name) {
+                document.querySelector('.user-avatar').textContent = userData.name.charAt(0);
+            }
+        }
+
+        function setupEventListeners() {
+            // FAQ toggle functionality
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const faqItem = this.parentElement;
+                    faqItem.classList.toggle('active');
+                });
+            });
+            
+            // Resource button functionality
+            const resourceButtons = document.querySelectorAll('.resource-btn');
+            resourceButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const action = this.getAttribute('data-action');
+                    const resource = this.getAttribute('data-resource');
+                    const buttonText = this.querySelector('.btn-text').textContent;
+                    
+                    // Show loading state
+                    const spinner = this.querySelector('.spinner');
+                    const btnText = this.querySelector('.btn-text');
+                    
+                    btnText.style.display = 'none';
+                    spinner.style.display = 'inline-block';
+                    this.disabled = true;
+                    
+                    // Simulate action
+                    setTimeout(() => {
+                        // Hide loading state
+                        btnText.style.display = 'inline-block';
+                        spinner.style.display = 'none';
+                        this.disabled = false;
+                        
+                        if (action === 'download') {
+                            simulateDownload(resource, buttonText);
+                        } else if (action === 'view') {
+                            simulateView(resource, buttonText);
+                        } else if (action === 'find') {
+                            simulateFind(resource, buttonText);
+                        }
+                    }, 1500);
+                });
+            });
+            
+            // Support option buttons
+            document.getElementById('message-support-btn').addEventListener('click', function() {
+                simulateAction(this, 'Redirecting to messages...', () => {
+                    window.location.href = 'messages.html';
+                });
+            });
+            
+            document.getElementById('schedule-call-btn').addEventListener('click', function() {
+                simulateAction(this, 'Opening scheduling system...', () => {
+                    showToast('Scheduling system opened successfully', 'success');
+                });
+            });
+            
+            document.getElementById('email-support-btn').addEventListener('click', function() {
+                simulateAction(this, 'Opening email client...', () => {
+                    window.location.href = 'mailto:support@revofunds.com?subject=Support%20Request';
+                });
+            });
+            
+            // Navigation links: allow default navigation via href
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(_) {
+                    // Allow default navigation; no interception
+                });
+            });
+            
+            // User dropdown links: allow default navigation (logout handled separately)
+            document.querySelectorAll('.user-dropdown a').forEach(link => {
+                link.addEventListener('click', function(_) {
+                    // Allow default navigation
+                });
+            });
+            
+            // Logout functionality
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+            
+            // User avatar hover
+            document.querySelector('.user-avatar').addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dropdown = document.querySelector('.user-dropdown');
+                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.user-menu')) {
+                    document.querySelector('.user-dropdown').style.display = 'none';
+                }
+            });
+        }
+
+        function simulateAction(button, message, callback) {
+            const spinner = button.querySelector('.spinner');
+            const btnText = button.querySelector('.btn-text');
+            
+            btnText.style.display = 'none';
+            spinner.style.display = 'inline-block';
+            button.disabled = true;
+            
+            showToast(message, 'info');
+            
+            setTimeout(() => {
+                btnText.style.display = 'inline-block';
+                spinner.style.display = 'none';
+                button.disabled = false;
+                callback();
+            }, 1500);
+        }
+
+        function simulateDownload(resource, buttonText) {
+            showToast(`Downloading ${resource.replace('-', ' ')}...`, 'info');
+            
+            // Simulate download completion
+            setTimeout(() => {
+                showToast(`${buttonText} completed successfully`, 'success');
+                
+                // Create a temporary link for actual download in a real scenario
+                const link = document.createElement('a');
+                link.href = '#'; // In a real app, this would be the actual file URL
+                link.download = `${resource}-guide.pdf`;
+                document.body.appendChild(link);
+                // link.click(); // This would trigger the actual download
+                document.body.removeChild(link);
+            }, 2000);
+        }
+
+        function simulateView(resource, buttonText) {
+            showToast(`Opening ${resource.replace('-', ' ')}...`, 'info');
+            
+            // Simulate page load completion
+            setTimeout(() => {
+                showToast(`${buttonText} loaded successfully`, 'success');
+                
+                // In a real app, this would navigate to the resource page
+                // window.location.href = `resources/${resource}.html`;
+            }, 1500);
+        }
+
+        function simulateFind(resource, buttonText) {
+            showToast(`Searching for ${resource}...`, 'info');
+            
+            // Simulate search completion
+            setTimeout(() => {
+                showToast(`Found ${resource} options successfully`, 'success');
+                
+                // In a real app, this would show search results
+            }, 2000);
+        }
+
+        async function logout() {
+            try { await window.RevoAPI.logout(); } catch(_) {}
+            try {
+                sessionStorage.clear();
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('revo_token');
+            } catch(_){ }
+            window.location.href = 'account-access.html#signin';
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = toast.querySelector('.toast-message');
+            const toastIcon = toast.querySelector('.toast-icon');
+            
+            // Set message and type
+            toastMessage.textContent = message;
+            toast.className = `toast ${type}`;
+            
+            // Update icon based on type
+            if (type === 'success') {
+                toastIcon.className = 'fas fa-check-circle toast-icon';
+            } else if (type === 'error') {
+                toastIcon.className = 'fas fa-exclamation-circle toast-icon';
+            } else {
+                toastIcon.className = 'fas fa-info-circle toast-icon';
+            }
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+<script defer src="assets/js/api.js"></script>
+<script defer src="assets/js/app.js"></script>
+</body>
+</html>

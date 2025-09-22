@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevoFunds - Client Dashboard</title>
+    <meta name="description" content="RevoFunds Client Dashboard: track case progress, documents, and messages in one place.">
+    <link rel="canonical" href="https://revofunds.com/dashboard.html">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0e2e71;
+            --accent: #ff3e00;
+            --accent-light: #ff6b35;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9fafb;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .logo i {
+            margin-right: 8px;
+            color: var(--accent);
+            font-size: 24px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 15px;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            width: 200px;
+            padding: 10px 0;
+            z-index: 100;
+            display: none;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+        }
+        
+        .user-dropdown.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        
+        .user-dropdown a i {
+            margin-right: 10px;
+            width: 18px;
+            text-align: center;
+        }
+        
+        .user-dropdown a:hover {
+            background: var(--light);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+        
+        .user-avatar {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .user-avatar.active .user-dropdown {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        
+        /* Main Content */
+        .dashboard {
+            padding: 120px 0 50px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .welcome-message {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: var(--accent-light);
+        }
+        
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light);
+            color: var(--primary-dark);
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 25px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .card-action {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .card-action:hover {
+            text-decoration: underline;
+        }
+        
+        /* Case Status Card */
+        .case-status-card {
+            grid-column: span 8;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-completed {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 5px;
+            width: 65%; /* This would be dynamic based on actual progress */
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .progress-stat {
+            text-align: center;
+        }
+        
+        .progress-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .progress-stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Recent Activity Card */
+        .activity-card {
+            grid-column: span 4;
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .activity-time {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* Case Status Styles */
+        .status-summary {
+            padding: 15px 0;
+        }
+        
+        .total-cases {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--light);
+            border-radius: 8px;
+        }
+        
+        .total-count {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+        
+        .total-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .status-item {
+            margin-bottom: 12px;
+        }
+        
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .status-label {
+            display: inline-block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .status-count {
+            float: right;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .status-bar {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .status-progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Document List Styles */
+        .documents-list {
+            margin: 0 -15px;
+        }
+        
+        .document-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            text-decoration: none;
+            color: var(--dark);
+            transition: background 0.2s;
+        }
+        
+        .document-item:last-child {
+            border-bottom: none;
+        }
+        
+        .document-item:hover {
+            background: var(--light);
+        }
+        
+        .document-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .document-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .document-name {
+            font-weight: 500;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .document-status {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .document-status.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .document-status.approved {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .document-status.rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .document-action {
+            color: var(--gray);
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .document-item:hover .document-action {
+            opacity: 1;
+            color: var(--primary);
+        }
+        
+        /* Activity Item Styles */
+        .activity-list {
+            margin: 0 -15px;
+        }
+        
+        .activity-item {
+            display: flex;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .activity-icon.case {
+            background: var(--primary);
+        }
+        
+        .activity-icon.message {
+            background: var(--accent);
+        }
+        
+        .activity-details {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .activity-title {
+            font-weight: 500;
+            margin-bottom: 3px;
+            color: var(--dark);
+        }
+        
+        .activity-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+        
+        /* Card Footer */
+        .card-footer {
+            padding: 15px;
+            border-top: 1px solid var(--light-gray);
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        
+        .card-footer .btn {
+            flex: 1;
+        }
+        
+        /* Documents Card */
+        .documents-card {
+            grid-column: span 6;
+        }
+        
+        .document-list {
+            list-style: none;
+        }
+        
+        .document-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .document-item:last-child {
+            border-bottom: none;
+        }
+        
+        .document-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .document-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .document-name {
+            font-weight: 500;
+        }
+        
+        .document-status {
+            font-size: 0.85rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        
+        .status-approved {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        /* Messages Card */
+        .messages-card {
+            grid-column: span 6;
+        }
+        
+        .message-list {
+            list-style: none;
+        }
+        
+        .message-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+        }
+        
+        .message-item:last-child {
+            border-bottom: none;
+        }
+        
+        .message-item.unread {
+            background-color: rgba(37, 99, 235, 0.05);
+            margin: 0 -25px;
+            padding: 15px 25px;
+        }
+        
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .message-preview {
+            font-size: 0.9rem;
+            color: var(--gray);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+        }
+        
+        .message-time {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* Quick Actions Card */
+        .actions-card {
+            grid-column: span 12;
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary);
+        }
+        
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .action-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .action-description {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* New Case Modal */
+        /* Loading Spinner */
+        .loading-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .loading-spinner:after {
+            content: '';
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notifications */
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            right: 30px;
+            bottom: 30px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+        
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+        
+        .toast-success {
+            background-color: var(--success);
+        }
+        
+        .toast-error {
+            background-color: var(--danger);
+        }
+        
+        .toast-warning {
+            background-color: var(--warning);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .case-status-card {
+                grid-column: span 12;
+            }
+            
+            .activity-card {
+                grid-column: span 12;
+            }
+            
+            .documents-card {
+                grid-column: span 12;
+            }
+            
+            .messages-card {
+                grid-column: span 12;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                gap: 15px;
+            }
+            
+            .progress-stats {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .progress-stat {
+                flex: 1;
+                min-width: calc(50% - 15px);
+            }
+            
+            .nav-links {
+                display: none !important;
+            }
+            
+            .user-menu {
+                display: block !important;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .dashboard-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>RevoFunds</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="cases.html">Case Center</a></li>
+                    <li><a href="documents.html">Documents</a></li>
+                    <li><a href="messages.html">Messages</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                </ul>
+                <div class="user-menu">
+                    <div class="user-avatar">JS
+                        <div class="user-dropdown">
+                            <a href="profile.html"><i class="fas fa-user"></i> My Profile</a>
+                            <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Client Dashboard</h1>
+                    <p class="welcome-message">Welcome back.</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-light" id="export-report-btn"><i class="fas fa-download"></i> Export Report</button>
+                    <button class="btn" id="new-case-btn"><i class="fas fa-plus"></i> New Case</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-grid">
+                <!-- Case Status Card -->
+                <div class="card case-status-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recovery Case Status</h2>
+                        <span class="status-badge status-active">In Progress</span>
+                    </div>
+                    
+                    <p>Your case is currently being processed by our legal team. We've made significant progress in tracing the funds.</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    
+                    <div class="progress-stats">
+                        <div class="progress-stat">
+                            <div class="progress-stat-value">65%</div>
+                            <div class="progress-stat-label">Progress</div>
+                        </div>
+                        <div class="progress-stat">
+                            <div class="progress-stat-value">$18,500</div>
+                            <div class="progress-stat-label">Amount Recovered</div>
+                        </div>
+                        <div class="progress-stat">
+                            <div class="progress-stat-value">14</div>
+                            <div class="progress-stat-label">Days Active</div>
+                        </div>
+                        <div class="progress-stat">
+                            <div class="progress-stat-value">3</div>
+                            <div class="progress-stat-label">Documents Needed</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity Card -->
+                <div class="card activity-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Activity</h2>
+                        <a href="activity.html" class="card-action">View All</a>
+                    </div>
+                    
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">Document submitted: Identity Verification</h3>
+                                <p class="activity-time">2 hours ago</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-comment"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">New message from case specialist</h3>
+                                <p class="activity-time">Yesterday at 3:42 PM</p>
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h3 class="activity-title">Case status updated: Evidence Review</h3>
+                                <p class="activity-time">October 22, 2023</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Documents Card -->
+                <div class="card documents-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Required Documents</h2>
+                        <a href="documents.html" class="card-action">Upload</a>
+                    </div>
+                    
+                    <ul class="document-list">
+                        <li class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <div class="document-name">Proof of Identity</div>
+                                    <span class="document-status status-approved">Approved</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        </li>
+                        <li class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <div>
+                                    <div class="document-name">Transaction Records</div>
+                                    <span class="document-status status-approved">Approved</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        </li>
+                        <li class="document-item">
+                            <div class="document-info">
+                                <div class="document-icon">
+                                    <i class="fas fa-file-contract"></i>
+                                </div>
+                                <div>
+                                    <div class="document-name">Bank Statements</div>
+                                    <span class="document-status status-pending">Pending Review</span>
+                                </div>
+                            </div>
+                            <i class="fas fa-clock" style="color: var(--warning);"></i>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Messages Card -->
+                <div class="card messages-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Messages</h2>
+                        <a href="messages.html" class="card-action">View All</a>
+                    </div>
+                    
+                    <ul class="message-list">
+                        <li class="message-item unread">
+                            <div class="message-avatar">ES</div>
+                            <div class="message-content">
+                                <div class="message-sender">Emma Stevens - Case Specialist</div>
+                                <p class="message-preview">I need some additional information about the transaction you mentioned...</p>
+                            </div>
+                            <div class="message-time">10:30 AM</div>
+                        </li>
+                        <li class="message-item">
+                            <div class="message-avatar">MS</div>
+                            <div class="message-content">
+                                <div class="message-sender">Michael Smith - Legal Department</div>
+                                <p class="message-preview">We've submitted the necessary paperwork to the financial institution...</p>
+                            </div>
+                            <div class="message-time">Yesterday</div>
+                        </li>
+                        <li class="message-item">
+                            <div class="message-avatar">RS</div>
+                            <div class="message-content">
+                                <div class="message-sender">RevoFunds Support</div>
+                                <p class="message-preview">Your document submission has been received and is being processed...</p>
+                            </div>
+                            <div class="message-time">Oct 20</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Quick Actions Card -->
+                <div class="card actions-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Quick Actions</h2>
+                    </div>
+                    
+                    <div class="actions-grid">
+                        <a href="upload.html" class="action-button">
+                            <div class="action-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <h3 class="action-title">Upload Documents</h3>
+                            <p class="action-description">Submit required paperwork</p>
+                        </a>
+                        
+                        <a href="messages.html" class="action-button">
+                            <div class="action-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="action-title">Message Specialist</h3>
+                            <p class="action-description">Contact your case manager</p>
+                        </a>
+                        
+                        <a href="schedule.html" class="action-button">
+                            <div class="action-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <h3 class="action-title">Schedule Call</h3>
+                            <p class="action-description">Book a consultation</p>
+                        </a>
+                        
+                        <a href="resources.html" class="action-button">
+                            <div class="action-icon">
+                                <i class="fas fa-file-download"></i>
+                            </div>
+                            <h3 class="action-title">Download Forms</h3>
+                            <p class="action-description">Get required templates</p>
+                        </a>
+
+                        <a href="reports.html" class="action-button">
+                            <div class="action-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="action-title">View Reports</h3>
+                            <p class="action-description">Case progress analytics</p>
+                        </a>
+
+                        <a href="support.html" class="action-button">
+                            <div class="action-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3 class="action-title">Get Help</h3>
+                            <p class="action-description">Support resources</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auto Logout Warning Modal -->
+    <div class="modal" id="inactivity-warning-modal" style="display: none;">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Session Timeout Warning</h3>
+            </div>
+            <div class="modal-body">
+                <p>You will be logged out due to inactivity in <span id="countdown">60</span> seconds.</p>
+                <p>Move your mouse or press any key to stay logged in.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="stay-logged-in">Stay Logged In</button>
+                <button class="btn btn-secondary" id="logout-now">Logout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Case Modal -->
+    <div class="modal" id="new-case-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Recovery Case</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="new-case-form">
+                <div class="form-group">
+                    <label for="case-type">Case Type</label>
+                    <select id="case-type" required>
+                        <option value="">Select case type</option>
+                        <option value="crypto">Cryptocurrency Scam</option>
+                        <option value="investment">Investment Fraud</option>
+                        <option value="romance">Romance Scam</option>
+                        <option value="phishing">Phishing Scam</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount-lost">Amount Lost ($)</label>
+                    <input type="number" id="amount-lost" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="incident-date">Incident Date</label>
+                    <input type="date" id="incident-date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="scam-details">Scam Details</label>
+                    <textarea id="scam-details" placeholder="Please describe what happened, including any details about the scammer, transaction methods, etc." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="priority">Case Priority</label>
+                    <select id="priority" required>
+                        <option value="standard">Standard</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%;">Submit Case</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Format date to readable format
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            try {
+                // Handle both Unix timestamp (in seconds) and ISO string
+                const date = new Date(dateString * 1000 || dateString);
+                if (isNaN(date.getTime())) return 'N/A';
+                
+                const now = new Date();
+                const diffInDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
+                
+                if (diffInDays === 0) {
+                    return 'Today, ' + date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                } else if (diffInDays === 1) {
+                    return 'Yesterday, ' + date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                } else if (diffInDays < 7) {
+                    return date.toLocaleDateString('en-US', { 
+                        weekday: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } else {
+                    return date.toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                }
+            } catch (e) {
+                console.error('Error formatting date:', e);
+                return 'N/A';
+            }
+        }
+        
+        // Format status for display
+        function formatStatus(status) {
+            if (!status) return 'Unknown';
+            const statusMap = {
+                'new': 'New',
+                'in_progress': 'In Progress',
+                'on_hold': 'On Hold',
+                'resolved': 'Resolved',
+                'closed': 'Closed',
+                'rejected': 'Rejected'
+            };
+            return statusMap[status.toLowerCase()] || status.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function formatCurrency(amount) {
+            if (amount === null || amount === undefined) return 'N/A';
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            }).format(amount);
+        }
+
+        // Load real user profile and dashboard data
+        document.addEventListener('DOMContentLoaded', async function() {
+            const loadingSpinner = document.createElement('div');
+            loadingSpinner.className = 'loading-spinner';
+            document.body.appendChild(loadingSpinner);
+            
+            try {
+                // Ensure CSRF token is available
+                Promise.resolve();
+                
+                // Load user profile
+                const profile = await window.RevoAPI.user.profile.get();
+                
+                // Update welcome message with user's name
+                const welcomeMsg = document.querySelector('.welcome-message');
+                if (welcomeMsg && profile?.first_name) {
+                    welcomeMsg.textContent = `Welcome back, ${profile.first_name}.`;
+                }
+                
+                // Update user avatar with initials
+                const avatar = document.querySelector('.user-avatar');
+                if (avatar && profile?.first_name && profile?.last_name) {
+                    const initials = `${profile.first_name[0]}${profile.last_name[0]}`.toUpperCase();
+                    avatar.textContent = initials;
+                }
+                
+                // Load dashboard data
+                const dashboardData = await window.RevoAPI.user.dashboard();
+                
+                // Update case status card
+                const casesCard = document.getElementById('cases-card');
+                const docsCard = document.getElementById('documents-card');
+                const messagesCard = document.getElementById('messages-card');
+                
+                const casesCount = dashboardData?.cases || 0;
+                const docsCount = dashboardData?.documents || 0;
+                const messagesCount = dashboardData?.messages || 0;
+
+                if (casesCard) {
+                    if (casesCount === 0) {
+                        casesCard.innerHTML = `
+                            <div class="card-header">
+                                <h2 class="card-title">Recovery Case Status</h2>
+                                <a href="new-case.html" class="card-action">New Case</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="empty-state">
+                                    <i class="fas fa-folder-open"></i>
+                                    <p>No active cases found</p>
+                                    <a href="new-case.html" class="btn btn-primary">Create New Case</a>
+                                </div>
+                            </div>`;
+                    } else {
+                        const latestCase = dashboardData?.latest_case;
+                        const statusClass = latestCase?.status ? `status-${latestCase.status.toLowerCase().replace(/\s+/g, '-')}` : '';
+                        
+                        casesCard.innerHTML = `
+                            <div class="card-header">
+                                <h2 class="card-title">Recovery Case Status</h2>
+                                <a href="cases.html" class="card-action">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="case-status">
+                                    <div class="status-indicator ${statusClass}">
+                                        <span>${latestCase?.status || 'Pending'}</span>
+                                    </div>
+                                    <div class="case-details">
+                                        <h3>${latestCase?.case_reference || 'Case #' + latestCase?.id}</h3>
+                                        <p>${latestCase?.description || 'No description available'}</p>
+                                        <div class="case-meta">
+                                            <span><i class="fas fa-calendar-alt"></i> ${formatDate(latestCase?.created_at)}</span>
+                                            <span><i class="fas fa-dollar-sign"></i> ${formatCurrency(latestCase?.amount_lost || 0)}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-labels">
+                                        <span>Progress</span>
+                                        <span>${latestCase?.progress || 0}%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: ${latestCase?.progress || 0}%;"></div>
+                                    </div>
+                                </div>
+                            </div>`;
+                    }
+                }
+
+                // Update Documents Card
+                if (docsCard) {
+                    try {
+                        const docsResponse = await window.RevoAPI.user.documents.list({ required: true });
+                        const requiredDocs = Array.isArray(docsResponse?.items) ? docsResponse.items : [];
+                        
+                        if (requiredDocs.length === 0) {
+                            docsCard.innerHTML = `
+                                <div class="card-header">
+                                    <h2 class="card-title">Required Documents</h2>
+                                    <a href="documents.html" class="card-action">Upload</a>
+                                </div>
+                                <div class="card-body">
+                                    <div class="empty-state">
+                                        <i class="fas fa-file-upload"></i>
+                                        <p>No documents required at this time</p>
+                                    </div>
+                                </div>`;
+                        } else {
+                            const docsList = requiredDocs.map(doc => `
+                                <li class="document-item">
+                                    <i class="fas fa-${doc.type === 'pdf' ? 'file-pdf' : doc.type === 'image' ? 'file-image' : 'file'}"></i>
+                                    <div class="document-details">
+                                        <h4>${doc.name || 'Document'}</h4>
+                                        <span class="status-badge status-${(doc.status || 'pending').toLowerCase()}">
+                                            ${doc.status || 'Pending'}
+                                        </span>
+                                    </div>
+                                    ${doc.status !== 'Approved' ? 
+                                        `<a href="documents.html?upload=${doc.id}" class="btn btn-sm">
+                                            ${doc.status === 'Rejected' ? 'Re-upload' : 'Upload'}
+                                        </a>` : 
+                                        '<span class="status-approved"><i class="fas fa-check"></i> Approved</span>'
+                                    }
+                                </li>`).join('');
+                            
+                            docsCard.innerHTML = `
+                                <div class="card-header">
+                                    <h2 class="card-title">Required Documents</h2>
+                                    <a href="documents.html" class="card-action">View All</a>
+                                </div>
+                                <div class="card-body">
+                                    <p class="document-helper">Please upload the following required documents:</p>
+                                    <ul class="documents-list">
+                                        ${docsList}
+                                    </ul>
+                                </div>`;
+                        }
+                    } catch (error) {
+                        console.error('Error loading documents:', error);
+                        docsCard.innerHTML = `
+                            <div class="card-body">
+                                <div class="error-state">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <p>Failed to load documents. Please try again later.</p>
+                                    <button class="btn btn-sm" onclick="location.reload()">Retry</button>
+                                </div>
+                            </div>`;
+                    }
+                }
+
+                // Update Recent Activity
+                const activityList = document.querySelector('.activity-list');
+                if (activityList) {
+                    try {
+                        const activityResponse = await window.RevoAPI.user.cases.list({ per_page: 5, sort: 'updated_at', dir: 'desc' });
+                        const activities = Array.isArray(activityResponse?.items) ? activityResponse.items : [];
+                        
+                        if (activities.length === 0) {
+                            activityList.innerHTML = `
+                                <div class="empty-state">
+                                    <i class="fas fa-history"></i>
+                                    <p>No recent activity</p>
+                                </div>`;
+                        } else {
+                            activityList.innerHTML = activities.map(activity => `
+                                <li class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-${activity.type === 'document' ? 'file-alt' : 'comment'}"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <h4>${activity.title || 'Case Updated'}</h4>
+                                        <p>${activity.description || 'Your case has been updated'}</p>
+                                        <span class="activity-time">${formatDate(activity.updated_at)}</span>
+                                    </div>
+                                </li>`).join('');
+                        }
+                    } catch (error) {
+                        console.error('Error loading recent activity:', error);
+                        activityList.innerHTML = `
+                            <div class="error-state">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <p>Failed to load recent activity. Please try again later.</p>
+                                <button class="btn btn-sm" onclick="location.reload()">Retry</button>
+                            </div>`;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard:', error);
+                showToast('Failed to load dashboard data', 'error');
+                if (error.status === 401) {
+                    window.location.href = 'account-access.html#signin';
+                }
+            } finally {
+                // Remove loading spinner
+                if (loadingSpinner.parentNode) {
+                    loadingSpinner.parentNode.removeChild(loadingSpinner);
+                }
+            }
+            
+            // Redirect to login if not authenticated
+            if (!profile) {
+                window.location.href = 'account-access.html#signin';
+                return;
+            }
+            
+            // New case button click handler
+            const cta = document.getElementById('new-case-cta');
+            if (cta) {
+                cta.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // Redirect to the new case page instead of showing modal
+                    window.location.href = 'new-case.html';
+                });
+            }
+            
+            // New case form submission (wired to API)
+            const newCaseForm = document.getElementById('new-case-form');
+            if (newCaseForm) {
+                newCaseForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(newCaseForm);
+                    const formValues = Object.fromEntries(formData.entries());
+                    
+                    // Basic validation
+                    if (!formValues.case_type || !formValues.amount_lost || !formValues.description) {
+                        showToast('Please fill in all required fields', 'error');
+                        return;
+                    }
+                    
+                    // Show loading state
+                    const submitBtn = newCaseForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+                    
+                    try {
+                        // Convert amount to number
+                        formValues.amount_lost = parseFloat(formValues.amount_lost);
+                        
+                        // Add additional case data
+                        const caseData = {
+                            ...formValues,
+                            status: 'pending',
+                            created_at: new Date().toISOString(),
+                            updated_at: new Date().toISOString()
+                        };
+                        
+                        // Call API to create case
+                        const response = await window.RevoAPI.user.cases.create(caseData);
+                        
+                        if (response && response.id) {
+                            showToast('Case created successfully!', 'success');
+                            // Redirect to the case details page
+                            window.location.href = `case-details.html?id=${response.id}`;
+                        } else {
+                            throw new Error('Failed to create case');
+                        }
+                    } catch (error) {
+                        console.error('Error creating case:', error);
+                        showToast(error.message || 'Failed to create case. Please try again.', 'error');
+                    } finally {
+                        // Reset button state
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = originalBtnText;
+                        }
+                        
+                        // Close modal if it's open
+                        const modal = document.getElementById('new-case-modal');
+                        if (modal) {
+                            modal.style.display = 'none';
+                        }
+                    }
+                });
+            }
+            
+            // Handle export report button
+            const exportBtn = document.getElementById('export-report');
+            if (exportBtn) {
+                exportBtn.addEventListener('click', async () => {
+                    try {
+                        // Show loading state
+                        exportBtn.disabled = true;
+                        const originalText = exportBtn.innerHTML;
+                        exportBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+                        
+                        // Fetch cases data
+                        const casesResponse = await window.RevoAPI.user.cases.list({ per_page: 100 });
+                        const cases = Array.isArray(casesResponse?.items) ? casesResponse.items : [];
+                        
+                        if (cases.length === 0) {
+                            showToast('No cases found to export', 'info');
+                            return;
+                        }
+                        
+                        // Format data for CSV
+                        const headers = ['Case ID', 'Reference', 'Type', 'Status', 'Amount', 'Created Date', 'Last Updated'];
+                        const rows = cases.map(c => [
+                            c.id,
+                            c.case_reference || 'N/A',
+                            c.case_type || 'N/A',
+                            c.status || 'Pending',
+                            formatCurrency(c.amount_lost || 0, false),
+                            formatDate(c.created_at, 'MM/DD/YYYY'),
+                            formatDate(c.updated_at, 'MM/DD/YYYY')
+                        ]);
+                        
+                        // Create CSV content
+                        let csvContent = 'data:text/csv;charset=utf-8,';
+                        csvContent += headers.join(',') + '\r\n';
+                        rows.forEach(row => {
+                            csvContent += row.map(field => `"${field}"`).join(',') + '\r\n';
+                        });
+                        
+                        // Create download link
+                        const encodedUri = encodeURI(csvContent);
+                        const link = document.createElement('a');
+                        const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+                        
+                        link.setAttribute('href', encodedUri);
+                        link.setAttribute('download', `revo-cases-export-${timestamp}.csv`);
+                        document.body.appendChild(link);
+                        
+                        // Trigger download
+                        link.click();
+                        document.body.removeChild(link);
+                        
+                        showToast('Export completed successfully!', 'success');
+                    } catch (error) {
+                        console.error('Error exporting report:', error);
+                        showToast('Failed to generate export. Please try again.', 'error');
+                    } finally {
+                        // Reset button state
+                        if (exportBtn) {
+                            exportBtn.disabled = false;
+                            exportBtn.innerHTML = originalText || 'Export Report';
+                        }
+                    }
+                });
+            }
+            
+            // Logout functionality (server-side + client cleanup)
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', async function(e) {
+                    e.preventDefault();
+                    try { await window.RevoAPI.logout(); } catch (_) {}
+                    
+                    try {
+                        sessionStorage.clear();
+                        localStorage.removeItem('user');
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('revo_token');
+                    } catch(_){ }
+                    window.location.href = 'account-access.html#signin';
+                });
+            }
+ 
+            // Set today's date as default for incident date
+            const today = new Date().toISOString().split('T')[0];
+            const incidentInput = document.getElementById('incident-date');
+            if (incidentInput) incidentInput.value = today;
+            
+            // Toggle user dropdown
+            const userAvatar = document.querySelector('.user-avatar');
+            const userDropdown = document.querySelector('.user-dropdown');
+            
+            if (userAvatar) {
+                userAvatar.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('active');
+                });
+            }
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(e) {
+                if (userAvatar && !userAvatar.contains(e.target)) {
+                    userAvatar.classList.remove('active');
+                }
+            });
+            
+            // Close dropdown when clicking on a dropdown item
+            if (userDropdown) {
+                userDropdown.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            }
+            
+            // Make message items clickable
+            document.querySelectorAll('.message-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    window.location.href = 'message-detail.html';
+                });
+            });
+        });
+    </script>
+<script defer src="assets/js/api.js"></script>
+<script defer src="assets/js/app.js"></script>
+<script>
+    // Auto logout after inactivity
+    document.addEventListener('DOMContentLoaded', function() {
+        // Timeout settings (in milliseconds)
+        const WARNING_TIME = 540000; // 9 minutes (540000 ms)
+        const LOGOUT_TIME = 600000;  // 10 minutes (600000 ms) - 1 minute warning
+        
+        let warningTimer;
+        let logoutTimer;
+        let countdownInterval;
+        
+        // Elements
+        const warningModal = document.getElementById('inactivity-warning-modal');
+        const countdownEl = document.getElementById('countdown');
+        const stayLoggedInBtn = document.getElementById('stay-logged-in');
+        const logoutNowBtn = document.getElementById('logout-now');
+        
+        // Start the timers
+        function startTimers() {
+            resetTimers();
+            
+            // Set warning timer
+            warningTimer = setTimeout(showWarning, WARNING_TIME);
+            
+            // Set logout timer
+            logoutTimer = setTimeout(logout, LOGOUT_TIME);
+        }
+        
+        // Reset timers on user activity
+        function resetTimers() {
+            clearTimeout(warningTimer);
+            clearTimeout(logoutTimer);
+            clearInterval(countdownInterval);
+            
+            // Hide warning modal if it's visible
+            if (warningModal) {
+                warningModal.style.display = 'none';
+            }
+        }
+        
+        // Show warning modal
+        function showWarning() {
+            if (!warningModal) return;
+            
+            let secondsLeft = 60;
+            countdownEl.textContent = secondsLeft;
+            warningModal.style.display = 'flex';
+            
+            // Start countdown
+            countdownInterval = setInterval(() => {
+                secondsLeft--;
+                if (countdownEl) {
+                    countdownEl.textContent = secondsLeft;
+                }
+                if (secondsLeft <= 0) {
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+        }
+        
+        // Logout function
+        async function logout() {
+            try { 
+                await window.RevoAPI?.logout(); 
+            } catch (_) {}
+            
+            try {
+                sessionStorage.clear();
+                localStorage.removeItem('user');
+                localStorage.removeItem('token');
+                localStorage.removeItem('revo_token');
+            } catch(_) {}
+            
+            window.location.href = 'account-access.html#signin';
+        }
+        
+        // Event Listeners
+        const events = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'];
+        events.forEach(event => {
+            window.addEventListener(event, () => {
+                resetTimers();
+                startTimers();
+            });
+        });
+        
+        // Stay logged in button
+        if (stayLoggedInBtn) {
+            stayLoggedInBtn.addEventListener('click', () => {
+                resetTimers();
+                startTimers();
+            });
+        }
+        
+        // Logout now button
+        if (logoutNowBtn) {
+            logoutNowBtn.addEventListener('click', logout);
+        }
+        
+        // Start the timers when the page loads
+        startTimers();
+        
+        // Also reset timers when the page becomes visible again
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) {
+                resetTimers();
+                startTimers();
+            }
+        });
+    });
+</script>
+</body>
+</html>
